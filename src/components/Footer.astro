@@ -13,7 +13,6 @@ const year = new Date().getFullYear();
 const companyLinks = [
   { href: routes.about, label: d.nav.about },
   { href: routes.work, label: d.nav.work },
-  { href: routes.pricing, label: d.nav.pricing },
   { href: routes.contact, label: d.nav.contact },
 ];
 ---
@@ -93,11 +92,7 @@ const companyLinks = [
 
     <div class="mt-14 flex flex-col gap-3 border-t border-white/10 pt-8 text-sm text-haze sm:flex-row sm:items-center sm:justify-between">
       <p>© {year} Unlimora. {d.footer.rights}</p>
-      <p class="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span class="inline-flex items-center gap-1.5"><Icon name="pin" class="size-4" />{d.footer.team}</span>
-        <span aria-hidden="true" class="text-white/30">·</span>
-        <span>{d.footer.registered}</span>
-      </p>
+      <p class="inline-flex items-center gap-1.5"><Icon name="pin" class="size-4" />{d.footer.team}</p>
     </div>
   </div>
 </footer>

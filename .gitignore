@@ -19,3 +19,6 @@ Thumbs.db
 # Source brand folder (kept locally, not part of the site).
 # It also contains private files (e.g. recovery codes) that must never be committed.
 Website assets/
+
+# Never commit GitHub recovery codes (also covered by 'Website assets/' above)
+Website assets/github-recovery-codes*.txt

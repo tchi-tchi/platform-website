@@ -8,7 +8,6 @@
   "nav": {
     "home": "Home",
     "services": "Services",
-    "pricing": "Pricing",
     "work": "Work",
     "about": "About",
     "contact": "Contact",
@@ -27,25 +26,20 @@
     "whatsappMessage": "Hi Unlimora! I'd like to talk about a project.",
     "whatsappFab": "Chat with us on WhatsApp",
     "learnMore": "Learn more",
-    "startingFrom": "Starting from",
-    "perMonth": "/month",
-    "customQuote": "Custom quote",
     "allServices": "Explore all services",
-    "fullPricing": "See full pricing",
-    "recommended": "Recommended",
     "opensNewTab": "(opens in a new tab)",
     "email": "Email",
     "phone": "Phone"
   },
   "home": {
     "metaTitle": "Unlimora | Websites, online stores & apps for growing businesses",
-    "metaDescription": "Custom websites, online stores and apps for small and medium businesses in the UAE, Saudi Arabia and across MENA. Fixed packages from $990. Arabic & English.",
+    "metaDescription": "Custom websites, online stores and apps for small and medium businesses across MENA. Clear, fixed quotes. Arabic & English.",
     "hero": {
       "eyebrow": "Websites · Online stores · Apps",
       "titleStart": "From idea to online,",
       "titleAccent": "without limits.",
       "lead": "We design and build custom websites, online stores and apps for small and medium businesses across the Gulf and MENA. Fast, affordable, in Arabic and English, and built to grow with you.",
-      "points": ["Clear, fixed-price packages", "Arabic & English, fully RTL", "Support that continues after launch"],
+      "points": ["A clear, fixed quote before you commit", "Arabic & English, fully RTL", "Support that continues after launch"],
       "mockLabel": "Illustration of a website and a mobile app designed by Unlimora"
     },
     "services": {
@@ -63,19 +57,13 @@
       "title": "Big-agency quality, sized for growing businesses",
       "lead": "We started Unlimora to give small and medium businesses the digital presence they deserve without the big-agency price tag.",
       "items": [
-        { "title": "Clear, honest pricing", "text": "Fixed packages and a written quote before we start. No hidden fees, no surprise invoices." },
+        { "title": "Clear, honest pricing", "text": "A written, fixed quote before we start. No hidden fees, no surprise invoices." },
         { "title": "Arabic & English by default", "text": "Bilingual sites with proper right-to-left layouts and copy that reads naturally in both languages." },
         { "title": "Fast and mobile-first", "text": "Most of your customers are on their phones. We design for mobile first and keep every page quick." },
         { "title": "You own everything", "text": "Your domain, your content, your code. Everything is set up in your name and handed over to you." },
-        { "title": "Local team, global standards", "text": "A team in Amman with a company registered in Canada, working in your time zone and speaking your language." },
-        { "title": "Here after launch", "text": "Care plans keep your site secure, backed up and up to date, with a real person on WhatsApp when you need help." }
+        { "title": "Local team, global standards", "text": "A team in Amman, working in your time zone and speaking your language." },
+        { "title": "Here after launch", "text": "Our care service keeps your site secure, backed up and up to date, with a real person on WhatsApp when you need help." }
       ]
-    },
-    "pricing": {
-      "eyebrow": "Packages",
-      "title": "Transparent pricing that fits your budget",
-      "lead": "Pick a starting point. We'll tailor it to your business and confirm a fixed price after a free discovery call.",
-      "careNote": "Care & maintenance plans from $49/month."
     },
     "cta": {
       "title": "Ready to take your business online?",
@@ -105,8 +93,7 @@
         "Contact forms, WhatsApp button and maps",
         "Easy-to-edit content you control"
       ],
-      "idealFor": "Service companies, clinics, consultancies, restaurants, contractors and new businesses.",
-      "price": "$990"
+      "idealFor": "Service companies, clinics, consultancies, restaurants, contractors and new businesses."
     },
     {
       "id": "ecommerce",
@@ -121,8 +108,7 @@
         "Arabic & English storefront",
         "Hands-on training for your team"
       ],
-      "idealFor": "Retailers, fashion and beauty brands, food businesses and home businesses moving online.",
-      "price": "$3,500"
+      "idealFor": "Retailers, fashion and beauty brands, food businesses and home businesses moving online."
     },
     {
       "id": "apps",
@@ -137,8 +123,7 @@
         "Secure, scalable cloud setup",
         "Clear scope, milestones and demos"
       ],
-      "idealFor": "Businesses with a manual process to automate, or an idea ready to become a product.",
-      "price": ""
+      "idealFor": "Businesses with a manual process to automate, or an idea ready to become a product."
     },
     {
       "id": "care",
@@ -151,85 +136,9 @@
         "Security monitoring and fixes",
         "Regular off-site backups",
         "Uptime monitoring",
-        "Monthly content edits (depending on plan)"
+        "Monthly content edits"
       ],
-      "idealFor": "Any business that wants its website looked after by people who know it inside out.",
-      "price": "$49"
-    }
-  ],
-  "plans": [
-    {
-      "id": "starter",
-      "name": "Starter website",
-      "price": "$990",
-      "priceNote": "one-time",
-      "description": "For new businesses that need a professional presence, fast.",
-      "features": [
-        "Up to 5 pages",
-        "Custom design on a proven layout",
-        "One language (second language as an add-on)",
-        "Mobile-first and SEO essentials",
-        "Contact form and WhatsApp button",
-        "Typical delivery: 2–3 weeks"
-      ],
-      "featured": false
-    },
-    {
-      "id": "business",
-      "name": "Business website",
-      "price": "$2,400",
-      "priceNote": "one-time",
-      "description": "For growing businesses that want to stand out and generate leads.",
-      "features": [
-        "Up to 12 pages",
-        "Fully custom design",
-        "Arabic & English with full RTL",
-        "Blog or news section with easy editing",
-        "SEO setup and analytics",
-        "Lead forms, WhatsApp and booking links",
-        "Typical delivery: 4–6 weeks"
-      ],
-      "featured": true
-    },
-    {
-      "id": "store",
-      "name": "Online store",
-      "price": "$3,500 – $5,500",
-      "priceNote": "one-time, depending on scope",
-      "description": "For selling online with payments, delivery and stock in one place.",
-      "features": [
-        "Custom storefront design",
-        "Arabic & English store",
-        "Payment gateway and shipping setup",
-        "Product upload (up to 50 products included)",
-        "Order and stock management",
-        "Training session for your team",
-        "Typical delivery: 5–8 weeks"
-      ],
-      "featured": false
-    }
-  ],
-  "carePlans": [
-    {
-      "id": "basic",
-      "name": "Basic",
-      "price": "$49",
-      "description": "Keep things safe and running.",
-      "features": ["Managed hosting and SSL", "Monthly software updates", "Weekly backups", "Uptime monitoring"]
-    },
-    {
-      "id": "standard",
-      "name": "Standard",
-      "price": "$99",
-      "description": "For active businesses that update often.",
-      "features": ["Everything in Basic", "Daily backups", "Security monitoring and fixes", "Up to 2 hours of edits per month"]
-    },
-    {
-      "id": "growth",
-      "name": "Growth",
-      "price": "$199",
-      "description": "Ongoing improvements and priority help.",
-      "features": ["Everything in Standard", "Up to 5 hours of edits or improvements", "Monthly performance and SEO report", "Priority support, same business day"]
+      "idealFor": "Any business that wants its website looked after by people who know it inside out."
     }
   ],
   "services": {
@@ -240,31 +149,9 @@
     "lead": "From your first website to a full online store or custom app, we handle design, development and everything after launch.",
     "includes": "What's included",
     "idealFor": "Ideal for",
-    "startingAt": "Starting from",
-    "appsPrice": "Priced per project after a free discovery call",
+    "priceNote": "Priced per project after a free discovery call",
     "extrasTitle": "Also available",
     "extras": ["Domain and business email setup", "Logo and brand refresh", "Copywriting in Arabic & English", "Product photography guidance", "Google Ads and social media setup", "Migration from an old website"]
-  },
-  "pricing": {
-    "metaTitle": "Pricing & packages | Unlimora",
-    "metaDescription": "Website packages from $990, online stores from $3,500 and care plans from $49/month. Clear, fixed quotes for small and medium businesses.",
-    "eyebrow": "Pricing",
-    "title": "Clear packages. Fixed quotes. No surprises.",
-    "lead": "Prices are starting points in USD. After a free discovery call, you get a written, fixed quote tailored to your business.",
-    "projectsTitle": "Website & store packages",
-    "careTitle": "Care & maintenance plans",
-    "careLead": "Monthly plans that keep your website or store secure, fast and up to date.",
-    "appsTitle": "Need a web or mobile app?",
-    "appsText": "Apps are priced per project based on features and complexity. Tell us what you have in mind and we'll send a clear estimate.",
-    "faqTitle": "Common questions",
-    "faq": [
-      { "q": "Why are prices shown as \"starting from\"?", "a": "Every business is different. The packages show where most projects start. After a free discovery call, we send a fixed written quote, and that's the price you pay." },
-      { "q": "How do payments work?", "a": "Projects are paid in milestones, usually a deposit to start and the balance at launch. Your quote lists every payment up front." },
-      { "q": "Do I own my website?", "a": "Yes. Your domain, content, design and code belong to you, and accounts are set up in your name." },
-      { "q": "Can you quote in AED or SAR?", "a": "Our prices are shown in USD, and we're happy to quote in your local currency." },
-      { "q": "Is hosting included?", "a": "Hosting is included in every care plan. If you prefer, we can also set everything up on your own hosting account." },
-      { "q": "Can I upgrade later?", "a": "Of course. Many clients start with a website and add a store, a booking system or an app as they grow." }
-    ]
   },
   "work": {
     "metaTitle": "Work | Sample projects | Unlimora",
@@ -286,8 +173,8 @@
     "ctaLead": "We're taking on a small number of new clients each month. Let's talk about yours."
   },
   "about": {
-    "metaTitle": "About Unlimora | Team in Amman, registered in Canada",
-    "metaDescription": "Unlimora is a digital studio helping small and medium businesses in the Gulf and MENA grow online. Team in Amman, Jordan; registered in Ontario, Canada.",
+    "metaTitle": "About Unlimora | A digital studio in Amman, Jordan",
+    "metaDescription": "Unlimora is a digital studio helping small and medium businesses in the Gulf and MENA grow online. Our team is based in Amman, Jordan.",
     "eyebrow": "About us",
     "title": "We help growing businesses go further online",
     "lead": "Unlimora is a digital studio building websites, online stores and apps for small and medium businesses across the Gulf and MENA.",
@@ -301,8 +188,7 @@
     "factsTitle": "At a glance",
     "facts": [
       { "label": "Team based in", "value": "Amman, Jordan" },
-      { "label": "Company registered in", "value": "Ontario, Canada" },
-      { "label": "Serving", "value": "UAE, Saudi Arabia & MENA" },
+      { "label": "Serving", "value": "Clients across MENA" },
       { "label": "Working in", "value": "Arabic & English" }
     ],
     "valuesTitle": "What we believe in",
@@ -350,14 +236,13 @@
     "emailText": "For detailed briefs and documents.",
     "followTitle": "Follow us",
     "locationTitle": "Where we are",
-    "locationText": "Team in Amman, Jordan · Registered in Ontario, Canada. Working with clients across the Gulf and MENA."
+    "locationText": "Team in Amman, Jordan. Working with clients across the Gulf and MENA."
   },
   "footer": {
     "tagline": "Custom websites, online stores and apps for small and medium businesses.",
     "company": "Company",
     "servicesTitle": "Services",
     "contactTitle": "Get in touch",
-    "registered": "Registered in Ontario, Canada",
     "team": "Team in Amman, Jordan",
     "rights": "All rights reserved."
   },

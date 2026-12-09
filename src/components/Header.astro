@@ -10,7 +10,7 @@ const d = t(lang);
 const current = stripLang(Astro.url.pathname);
 const otherLang: Lang = lang === 'ar' ? 'en' : 'ar';
 
-const nav: RouteKey[] = ['services', 'pricing', 'work', 'about', 'contact'];
+const nav: RouteKey[] = ['services', 'work', 'about', 'contact'];
 const isActive = (key: RouteKey) => current === routes[key];
 ---
 

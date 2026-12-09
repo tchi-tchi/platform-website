@@ -15,7 +15,7 @@ export function getStaticPaths() {
 const lang = langFromParam(Astro.params.lang);
 const d = t(lang);
 const a = d.about;
-const factIcons = ['pin', 'shield', 'globe', 'languages'] as const;
+const factIcons = ['pin', 'globe', 'languages'] as const;
 const valueIcons = ['search', 'pen', 'users', 'zap'] as const;
 ---
 

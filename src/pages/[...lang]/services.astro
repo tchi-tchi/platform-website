@@ -62,30 +62,13 @@ const s = d.services;
               <p class="lead mt-5">{item.lead}</p>
 
               <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-                <p class="font-bold text-slate">
-                  {item.price ? (
-                    <>
-                      {s.startingAt}{' '}
-                      <span class="text-2xl font-extrabold text-navy" dir="ltr">
-                        {item.price}
-                      </span>
-                      {item.id === 'care' && <span>{d.common.perMonth}</span>}
-                    </>
-                  ) : (
-                    <span class="text-navy">{s.appsPrice}</span>
-                  )}
-                </p>
+                <p class="font-bold text-navy">{s.priceNote}</p>
               </div>
               <div class="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href={localize(routes.contact, lang)} class="btn btn-primary">
                   {d.common.getQuote}
                   <Icon name="arrow-right" class="size-5 rtl:rotate-180" />
                 </a>
-                {item.price && (
-                  <a href={localize(routes.pricing, lang)} class="btn btn-outline">
-                    {d.common.fullPricing}
-                  </a>
-                )}
               </div>
             </div>
 

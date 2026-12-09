@@ -8,15 +8,14 @@ export const site = {
   name: 'Unlimora',
   // PLACEHOLDER: final production domain (no trailing slash)
   url: 'https://www.unlimora.com',
-  // PLACEHOLDER: public contact email
-  email: 'hello@unlimora.com',
+  email: 'info@unlimora.com',
   // PLACEHOLDER: phone in display format
   phoneDisplay: '+962 7X XXX XXXX',
   // PLACEHOLDER: WhatsApp number in international format, digits only (no +, spaces or dashes)
   whatsapp: '962700000000',
   social: {
-    // PLACEHOLDER: social profiles
     linkedin: 'https://www.linkedin.com/company/unlimora',
+    // PLACEHOLDER: Instagram profile
     instagram: 'https://www.instagram.com/unlimora',
   },
   /**
@@ -27,7 +26,6 @@ export const site = {
   formEndpoint: '',
   location: {
     team: 'Amman, Jordan',
-    registered: 'Ontario, Canada',
   },
 } as const;
 

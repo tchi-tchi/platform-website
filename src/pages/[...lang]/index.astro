@@ -3,7 +3,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/home/Hero.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import ProcessSteps from '../../components/ProcessSteps.astro';
-import PlanCard from '../../components/PlanCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Icon from '../../components/Icon.astro';
 import Mark from '../../components/Mark.astro';
@@ -52,16 +51,7 @@ const home = d.home;
                 <h3 class="mt-6 text-xl font-extrabold">{s.title}</h3>
                 <p class="mt-3 flex-1 text-slate">{s.short}</p>
                 <p class="mt-6 flex items-center justify-between border-t border-line pt-5 text-sm font-bold">
-                  <span class="text-slate">
-                    {s.price ? (
-                      <>
-                        {d.common.startingFrom} <span class="text-navy" dir="ltr">{s.price}</span>
-                        {s.id === 'care' && d.common.perMonth}
-                      </>
-                    ) : (
-                      d.common.customQuote
-                    )}
-                  </span>
+                  <span class="text-slate">{d.common.learnMore}</span>
                   <span class="inline-flex size-9 items-center justify-center rounded-full bg-mist text-navy transition group-hover:bg-coral">
                     <Icon name="arrow-right" class="size-4 rtl:rotate-180" />
                   </span>
@@ -110,39 +100,6 @@ const home = d.home;
           ))
         }
       </ul>
-    </div>
-  </section>
-
-  <!-- Pricing teaser -->
-  <section class="section relative overflow-hidden bg-mist" aria-labelledby="pricing-title">
-    <div class="container-x relative">
-      <SectionHeading id="pricing-title" align="center" eyebrow={home.pricing.eyebrow} title={home.pricing.title} lead={home.pricing.lead} />
-      <div class="mt-16 grid items-stretch gap-6 lg:grid-cols-3 lg:gap-5">
-        {
-          d.plans.map((p) => (
-            <PlanCard
-              lang={lang}
-              name={p.name}
-              price={p.price}
-              priceNote={p.priceNote}
-              description={p.description}
-              features={p.features.slice(0, 4)}
-              featured={p.featured}
-              ctaHref={localize(routes.contact, lang)}
-            />
-          ))
-        }
-      </div>
-      <div class="mt-10 flex flex-col items-center justify-center gap-4 text-center sm:flex-row sm:gap-8">
-        <p class="inline-flex items-center gap-2 font-semibold text-slate">
-          <Icon name="shield" class="size-5 text-navy" />
-          {home.pricing.careNote}
-        </p>
-        <a href={localize(routes.pricing, lang)} class="link-arrow">
-          {d.common.fullPricing}
-          <Icon name="arrow-right" class="size-4 rtl:rotate-180" />
-        </a>
-      </div>
     </div>
   </section>
 
