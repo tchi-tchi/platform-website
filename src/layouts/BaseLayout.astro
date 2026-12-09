@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFab from '../components/WhatsAppFab.astro';
+import { t, dir, localize, stripLang, type Lang } from '../i18n';
+import { site } from '../config/site';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { lang, title, description, noindex = false } = Astro.props;
+const d = t(lang);
+
+// Same page in both languages, for hreflang + canonical
+const basePath = stripLang(Astro.url.pathname);
+const origin = site.url;
+const canonical = new URL(localize(basePath, lang), origin).href;
+const enUrl = new URL(localize(basePath, 'en'), origin).href;
+const arUrl = new URL(localize(basePath, 'ar'), origin).href;
+const ogImage = new URL(lang === 'ar' ? '/og/og-ar.png' : '/og/og-en.png', origin).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Unlimora',
+  url: origin,
+  logo: new URL('/brand/unlimora-app-icon.png', origin).href,
+  image: ogImage,
+  slogan: d.meta.slogan,
+  description: d.meta.description,
+  email: site.email,
+  telephone: `+${site.whatsapp}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Amman', addressCountry: 'JO' },
+  areaServed: ['AE', 'SA', 'QA', 'KW', 'BH', 'OM', 'JO'],
+  knowsLanguage: ['en', 'ar'],
+  sameAs: [site.social.linkedin, site.social.instagram],
+  priceRange: '$$',
+};
+---
+
+<!doctype html>
+<html lang={lang} dir={dir(lang)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="ar" href={arUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+
+    <meta name="theme-color" content="#12142B" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Open Graph / social sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Unlimora" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={d.meta.locale} />
+    <meta property="og:locale:alternate" content={lang === 'ar' ? 'en_US' : 'ar_AR'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#main"
+      class="sr-only z-[100] rounded-full bg-navy px-5 py-3 font-bold text-white focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
+    >
+      {d.nav.skip}
+    </a>
+    <Header lang={lang} />
+    <main id="main" tabindex="-1" class="flex-1 outline-none">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <WhatsAppFab lang={lang} />
+  </body>
+</html>

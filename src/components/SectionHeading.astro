@@ -1,0 +1,19 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  align?: 'start' | 'center';
+  id?: string;
+  /** Heading level: h1 for page headers, h2 for sections */
+  as?: 'h1' | 'h2';
+  class?: string;
+}
+const { eyebrow, title, lead, align = 'start', id, as: Tag = 'h2', class: className } = Astro.props;
+---
+
+<div class:list={[align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl', className]}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <Tag id={id} class:list={[Tag === 'h1' ? 'h-display' : 'h-section', eyebrow && 'mt-4']}>{title}</Tag>
+  {lead && <p class:list={['lead mt-5', align === 'center' && 'mx-auto max-w-2xl']}>{lead}</p>}
+</div>

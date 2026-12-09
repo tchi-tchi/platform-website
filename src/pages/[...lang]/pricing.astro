@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import PlanCard from '../../components/PlanCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { t, langFromParam, langPaths, localize, routes } from '../../i18n';
+import { whatsappLink } from '../../config/site';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const lang = langFromParam(Astro.params.lang);
+const d = t(lang);
+const p = d.pricing;
+const contact = localize(routes.contact, lang);
+
+// FAQ structured data for search results
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: p.faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout lang={lang} title={p.metaTitle} description={p.metaDescription}>
+  <PageHeader eyebrow={p.eyebrow} title={p.title} lead={p.lead} />
+
+  <!-- Project packages -->
+  <section class="section bg-mist" aria-labelledby="projects-title">
+    <div class="container-x">
+      <SectionHeading id="projects-title" title={p.projectsTitle} />
+      <div class="mt-14 grid items-stretch gap-6 lg:grid-cols-3 lg:gap-5">
+        {
+          d.plans.map((plan) => (
+            <PlanCard
+              lang={lang}
+              name={plan.name}
+              price={plan.price}
+              priceNote={plan.priceNote}
+              description={plan.description}
+              features={plan.features}
+              featured={plan.featured}
+              ctaHref={contact}
+            />
+          ))
+        }
+      </div>
+
+      <!-- Apps -->
+      <div class="card mt-8 flex flex-col gap-6 p-7 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex items-start gap-5">
+          <span class="inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-navy text-white">
+            <Icon name="phone" class="size-7" />
+          </span>
+          <div>
+            <h3 class="text-xl font-extrabold">{p.appsTitle}</h3>
+            <p class="mt-2 max-w-2xl text-slate">{p.appsText}</p>
+          </div>
+        </div>
+        <div class="flex shrink-0 flex-col gap-3 sm:flex-row">
+          <a href={contact} class="btn btn-dark">{d.common.getQuote}</a>
+          <a href={whatsappLink(d.common.whatsappMessage)} target="_blank" rel="noopener" class="btn btn-outline">
+            <Icon name="whatsapp" class="size-5 text-[#128C4A]" />
+            {d.common.whatsappShort}<span class="sr-only">{d.common.opensNewTab}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Care plans -->
+  <section class="section bg-white" aria-labelledby="care-title">
+    <div class="container-x">
+      <SectionHeading id="care-title" title={p.careTitle} lead={p.careLead} />
+      <div class="mt-14 grid items-stretch gap-6 md:grid-cols-3 lg:gap-5">
+        {
+          d.carePlans.map((plan, i) => (
+            <PlanCard
+              lang={lang}
+              name={plan.name}
+              price={plan.price}
+              description={plan.description}
+              features={plan.features}
+              featured={i === 1}
+              monthly
+              ctaHref={contact}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section bg-mist" aria-labelledby="faq-title">
+    <div class="container-x grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <SectionHeading id="faq-title" title={p.faqTitle} />
+      </div>
+      <div class="space-y-3 lg:col-span-8">
+        {
+          p.faq.map((f, i) => (
+            <details class="group card overflow-hidden" open={i === 0}>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 p-6 text-lg font-bold [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-mist text-navy transition group-open:rotate-45 group-open:bg-coral">
+                  <Icon name="plus" class="size-4" />
+                </span>
+              </summary>
+              <p class="-mt-1 px-6 pb-6 text-slate">{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+</BaseLayout>

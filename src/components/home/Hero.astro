@@ -1,0 +1,55 @@
+---
+import Icon from '../Icon.astro';
+import HeroVisual from './HeroVisual.astro';
+import { t, localize, routes, type Lang } from '../../i18n';
+import { whatsappLink } from '../../config/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const h = d.home.hero;
+---
+
+<section class="on-dark relative overflow-hidden bg-navy text-white" aria-labelledby="hero-title">
+  <div class="motif-dark fade-mask-r pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="container-x relative grid items-center gap-16 pt-14 pb-24 sm:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:pt-24 lg:pb-32">
+    <div>
+      <p class="eyebrow">{h.eyebrow}</p>
+      <h1 id="hero-title" class="h-display mt-5 text-white lg:text-[4.25rem]">
+        <span class="block">{h.titleStart}</span>
+        <span class="block text-coral">{h.titleAccent}</span>
+      </h1>
+      <p class="lead mt-6 max-w-xl">{h.lead}</p>
+
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a href={localize(routes.contact, lang)} class="btn btn-primary text-lg">
+          {d.common.getQuote}
+          <Icon name="arrow-right" class="size-5 rtl:rotate-180" />
+        </a>
+        <a href={whatsappLink(d.common.whatsappMessage)} target="_blank" rel="noopener" class="btn btn-outline-light text-lg">
+          <Icon name="whatsapp" class="size-5 text-[#25D366]" />
+          {d.common.whatsapp}<span class="sr-only">{d.common.opensNewTab}</span>
+        </a>
+      </div>
+
+      <ul class="mt-10 grid gap-3 text-[15px] text-haze sm:grid-cols-3 sm:gap-4">
+        {
+          h.points.map((p) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-md bg-white/10 text-coral">
+                <Icon name="check" class="size-3.5" />
+              </span>
+              <span>{p}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="px-4 pb-8 sm:px-10 lg:px-0 lg:ps-6">
+      <HeroVisual label={h.mockLabel} />
+    </div>
+  </div>
+</section>

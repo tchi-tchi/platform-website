@@ -1,0 +1,105 @@
+---
+/**
+ * Abstract product illustration (no stock photos): a website in a browser + a mobile app,
+ * drawn with the brand's rounded-square language.
+ */
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<div class="relative mx-auto w-full max-w-[560px]" role="img" aria-label={label}>
+  <!-- glow -->
+  <div class="absolute -inset-10 rounded-full bg-coral/20 blur-3xl" aria-hidden="true"></div>
+
+  <!-- floating coral square from the mark -->
+  <div
+    class="animate-float absolute -end-2 -top-6 z-20 size-14 rounded-2xl bg-coral shadow-[0_16px_40px_-12px_rgb(240_87_58/0.8)] sm:-end-4 sm:size-16"
+    aria-hidden="true"
+  >
+  </div>
+
+  <!-- Browser window -->
+  <div class="relative z-10 overflow-hidden rounded-[1.25rem] bg-white shadow-[0_40px_80px_-30px_rgb(0_0_0/0.6)] ring-1 ring-white/10" aria-hidden="true">
+    <div class="flex items-center gap-2 border-b border-line bg-mist px-4 py-3">
+      <span class="size-2.5 rounded-full bg-[#ff6159]"></span>
+      <span class="size-2.5 rounded-full bg-[#ffbd2e]"></span>
+      <span class="size-2.5 rounded-full bg-[#28c941]"></span>
+      <span class="ms-3 h-6 flex-1 rounded-full bg-white"></span>
+    </div>
+    <div class="p-5 sm:p-6">
+      <!-- site nav -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-1.5">
+          <span class="size-4 rounded-[5px] bg-navy"></span>
+          <span class="h-2.5 w-14 rounded-full bg-navy/80"></span>
+        </div>
+        <div class="hidden items-center gap-3 sm:flex">
+          <span class="h-2 w-8 rounded-full bg-navy/15"></span>
+          <span class="h-2 w-8 rounded-full bg-navy/15"></span>
+          <span class="h-2 w-8 rounded-full bg-navy/15"></span>
+          <span class="h-6 w-14 rounded-full bg-coral"></span>
+        </div>
+      </div>
+      <!-- site hero -->
+      <div class="mt-6 grid grid-cols-5 gap-4">
+        <div class="col-span-3 space-y-2.5 pt-2">
+          <span class="block h-3.5 w-11/12 rounded-full bg-navy"></span>
+          <span class="block h-3.5 w-3/4 rounded-full bg-navy"></span>
+          <span class="block h-2 w-full rounded-full bg-navy/15"></span>
+          <span class="block h-2 w-5/6 rounded-full bg-navy/15"></span>
+          <div class="flex gap-2 pt-2">
+            <span class="h-7 w-20 rounded-full bg-coral"></span>
+            <span class="h-7 w-16 rounded-full border-2 border-navy/15"></span>
+          </div>
+        </div>
+        <div class="col-span-2 grid grid-cols-2 gap-2">
+          <span class="aspect-square rounded-xl bg-navy"></span>
+          <span class="aspect-square rounded-xl bg-mist"></span>
+          <span class="aspect-square rounded-xl bg-mist"></span>
+          <span class="aspect-square rotate-12 rounded-xl bg-coral/90"></span>
+        </div>
+      </div>
+      <!-- product grid -->
+      <div class="mt-6 grid grid-cols-3 gap-3">
+        {
+          [0, 1, 2].map((i) => (
+            <div class="rounded-xl border border-line p-2">
+              <span class:list={['block aspect-[4/3] rounded-lg', i === 1 ? 'bg-navy/90' : 'bg-mist']} />
+              <span class="mt-2 block h-2 w-3/4 rounded-full bg-navy/70" />
+              <span class="mt-1.5 block h-2 w-1/3 rounded-full bg-coral/80" />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Phone -->
+  <div
+    class="absolute -bottom-10 -start-4 z-20 w-[34%] max-w-[170px] rounded-[1.6rem] bg-navy-800 p-1.5 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.7)] ring-1 ring-white/15 sm:-start-8"
+    aria-hidden="true"
+  >
+    <div class="overflow-hidden rounded-[1.25rem] bg-white">
+      <div class="flex items-center justify-between bg-navy px-3 pt-4 pb-3">
+        <span class="h-2 w-10 rounded-full bg-white/80"></span>
+        <span class="size-3 rotate-12 rounded-[4px] bg-coral"></span>
+      </div>
+      <div class="space-y-2 p-2.5">
+        {
+          [0, 1, 2].map((i) => (
+            <div class="flex items-center gap-2 rounded-lg bg-mist p-1.5">
+              <span class:list={['size-6 shrink-0 rounded-md', i === 0 ? 'bg-coral' : 'bg-navy']} />
+              <div class="flex-1 space-y-1">
+                <span class="block h-1.5 w-full rounded-full bg-navy/60" />
+                <span class="block h-1.5 w-2/3 rounded-full bg-navy/20" />
+              </div>
+            </div>
+          ))
+        }
+        <span class="block h-6 w-full rounded-full bg-coral"></span>
+      </div>
+    </div>
+  </div>
+</div>

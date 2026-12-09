@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+import Mark from './Mark.astro';
+import { t, localize, routes, type Lang } from '../i18n';
+import { whatsappLink } from '../config/site';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  lead?: string;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const title = Astro.props.title ?? d.home.cta.title;
+const lead = Astro.props.lead ?? d.home.cta.lead;
+---
+
+<section class="section bg-white" aria-labelledby="cta-title">
+  <div class="container-x">
+    <div class="on-dark relative overflow-hidden rounded-[2rem] bg-navy px-6 py-14 text-white sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+      <div class="motif-dark fade-mask-r pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <Mark
+        tone="white"
+        float
+        class="pointer-events-none absolute -end-6 -bottom-8 hidden size-64 opacity-[0.07] md:block lg:size-80"
+      />
+      <div class="relative max-w-2xl">
+        <h2 id="cta-title" class="h-section text-white">{title}</h2>
+        <p class="lead mt-5">{lead}</p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a href={localize(routes.contact, lang)} class="btn btn-primary text-lg">
+            {d.common.getQuote}
+            <Icon name="arrow-right" class="size-5 rtl:rotate-180" />
+          </a>
+          <a href={whatsappLink(d.common.whatsappMessage)} target="_blank" rel="noopener" class="btn btn-whatsapp text-lg">
+            <Icon name="whatsapp" class="size-5" />
+            {d.common.whatsapp}<span class="sr-only">{d.common.opensNewTab}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

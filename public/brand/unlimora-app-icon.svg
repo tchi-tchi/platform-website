@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Unlimora">
+<title>Unlimora</title>
+<rect width="512" height="512" rx="128" fill="#12142B"/>
+<g transform="translate(73.14 73.14) scale(2.2857)"><rect x="25" y="27" width="34" height="34" rx="8" fill="#FFFFFF"/><rect x="25" y="69" width="34" height="34" rx="8" fill="#FFFFFF"/><rect x="25" y="111" width="34" height="34" rx="8" fill="#FFFFFF"/><rect x="67" y="111" width="34" height="34" rx="8" fill="#FFFFFF"/><rect x="109" y="111" width="34" height="34" rx="8" fill="#FFFFFF"/><rect x="109" y="69" width="34" height="34" rx="8" fill="#FFFFFF"/><rect x="117" y="17" width="34" height="34" rx="8" fill="#F0573A" transform="rotate(12 134 34)"/></g>
+</svg>

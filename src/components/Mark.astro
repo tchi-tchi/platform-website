@@ -1,0 +1,43 @@
+---
+/** The Unlimora mark: six rounded squares forming a U, plus one coral square tilted 12°. Decorative. */
+interface Props {
+  class?: string;
+  /** Colour of the six U squares */
+  tone?: 'navy' | 'white';
+  /** Animate the coral square gently */
+  float?: boolean;
+}
+const { class: className = 'size-10', tone = 'navy', float = false } = Astro.props;
+const fill = tone === 'white' ? '#FFFFFF' : '#12142B';
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="20.05 9.8 139.2 139.2"
+  class={className}
+  aria-hidden="true"
+  focusable="false"
+>
+  <rect x="25" y="27" width="34" height="34" rx="8" fill={fill}></rect>
+  <rect x="25" y="69" width="34" height="34" rx="8" fill={fill}></rect>
+  <rect x="25" y="111" width="34" height="34" rx="8" fill={fill}></rect>
+  <rect x="67" y="111" width="34" height="34" rx="8" fill={fill}></rect>
+  <rect x="109" y="111" width="34" height="34" rx="8" fill={fill}></rect>
+  <rect x="109" y="69" width="34" height="34" rx="8" fill={fill}></rect>
+  {
+    float ? (
+      <rect
+        x="117"
+        y="17"
+        width="34"
+        height="34"
+        rx="8"
+        fill="#F0573A"
+        class="animate-float"
+        style="transform-box: fill-box; transform-origin: center;"
+      />
+    ) : (
+      <rect x="117" y="17" width="34" height="34" rx="8" fill="#F0573A" transform="rotate(12 134 34)" />
+    )
+  }
+</svg>

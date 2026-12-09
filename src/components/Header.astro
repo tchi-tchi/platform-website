@@ -1,0 +1,129 @@
+---
+import Icon from './Icon.astro';
+import { t, localize, stripLang, routes, type Lang, type RouteKey } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const current = stripLang(Astro.url.pathname);
+const otherLang: Lang = lang === 'ar' ? 'en' : 'ar';
+
+const nav: RouteKey[] = ['services', 'pricing', 'work', 'about', 'contact'];
+const isActive = (key: RouteKey) => current === routes[key];
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-50 border-b border-transparent bg-white/90 backdrop-blur-md transition-[border-color,box-shadow] duration-300 data-[scrolled=true]:border-line data-[scrolled=true]:shadow-[0_8px_24px_-18px_rgb(18_20_43/0.35)]"
+>
+  <div class="container-x flex h-18 items-center justify-between gap-6 lg:h-20">
+    <a href={localize('/', lang)} class="shrink-0 rounded-lg" aria-label={d.nav.homeLabel}>
+      <img src="/brand/unlimora-logo.svg" alt="unlimora" width="146" height="36" class="h-8 w-auto lg:h-9" />
+    </a>
+
+    <nav aria-label={d.nav.primary} class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {
+          nav.map((key) => (
+            <li>
+              <a
+                href={localize(routes[key], lang)}
+                aria-current={isActive(key) ? 'page' : undefined}
+                class="relative rounded-full px-4 py-2 font-semibold text-slate transition hover:text-navy aria-[current=page]:text-navy aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-4 aria-[current=page]:after:-bottom-0.5 aria-[current=page]:after:h-0.5 aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-coral"
+              >
+                {d.nav[key]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <a
+        href={localize(current, otherLang)}
+        hreflang={otherLang}
+        lang={otherLang}
+        aria-label={d.nav.switchLabel}
+        class="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 font-bold text-navy transition hover:bg-mist"
+        data-lang-switch
+      >
+        <Icon name="globe" class="size-[18px] text-slate" />
+        <span class={otherLang === 'ar' ? 'font-[family-name:var(--font-arabic)]' : ''}>{d.nav.switchText}</span>
+      </a>
+      <a href={localize(routes.contact, lang)} class="btn btn-primary hidden min-h-11 px-5 py-2.5 text-[15px] sm:inline-flex">
+        {d.common.getQuote}
+      </a>
+      <button
+        type="button"
+        class="inline-flex size-11 items-center justify-center rounded-full text-navy transition hover:bg-mist lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-toggle
+      >
+        <span class="sr-only" data-label-open>{d.nav.menu}</span>
+        <span class="sr-only hidden" data-label-close>{d.nav.closeMenu}</span>
+
+        <span data-label-open><Icon name="menu" class="size-6" /></span>
+        <span class="hidden" data-label-close><Icon name="close" class="size-6" /></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden border-t border-line bg-white lg:hidden" data-menu>
+    <nav aria-label={d.nav.primary} class="container-x py-4">
+      <ul class="flex flex-col">
+        <li>
+          <a
+            href={localize('/', lang)}
+            aria-current={current === '/' ? 'page' : undefined}
+            class="flex min-h-12 items-center rounded-xl px-3 text-lg font-bold text-navy hover:bg-mist aria-[current=page]:bg-mist"
+            >{d.nav.home}</a
+          >
+        </li>
+        {
+          nav.map((key) => (
+            <li>
+              <a
+                href={localize(routes[key], lang)}
+                aria-current={isActive(key) ? 'page' : undefined}
+                class="flex min-h-12 items-center rounded-xl px-3 text-lg font-bold text-navy hover:bg-mist aria-[current=page]:bg-mist"
+              >
+                {d.nav[key]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href={localize(routes.contact, lang)} class="btn btn-primary mt-4 w-full">{d.common.getQuote}</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+
+  const onScroll = () => header?.setAttribute('data-scrolled', String(window.scrollY > 8));
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const setOpen = (open: boolean) => {
+    toggle?.setAttribute('aria-expanded', String(open));
+    menu?.classList.toggle('hidden', !open);
+    toggle?.querySelectorAll('[data-label-open]').forEach((el) => el.classList.toggle('hidden', open));
+    toggle?.querySelectorAll('[data-label-close]').forEach((el) => el.classList.toggle('hidden', !open));
+  };
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', () => setOpen(false));
+</script>

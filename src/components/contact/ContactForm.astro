@@ -1,0 +1,173 @@
+---
+import Icon from '../Icon.astro';
+import { t, type Lang } from '../../i18n';
+import { site } from '../../config/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const f = t(lang).contact.form;
+
+const input =
+  'mt-2 block w-full rounded-xl border border-[#c9cadb] bg-white px-4 py-3 text-base text-ink placeholder:text-[#7a7d95] transition focus:border-navy focus:ring-2 focus:ring-coral/40 focus:outline-none';
+const label = 'block font-bold text-navy';
+---
+
+<form
+  class="card p-6 sm:p-9"
+  method="post"
+  action={site.formEndpoint || `mailto:${site.email}`}
+  enctype={site.formEndpoint ? 'multipart/form-data' : 'text/plain'}
+  data-contact-form
+  data-endpoint={site.formEndpoint}
+  data-email={site.email}
+  data-whatsapp={site.whatsapp}
+  data-msg-sending={f.sending}
+  data-msg-success={f.success}
+  data-msg-error={f.error}
+  data-msg-mailto={f.mailtoNote}
+  data-wa-intro={f.whatsappIntro}
+  novalidate
+>
+  <h2 class="text-2xl font-extrabold">{f.title}</h2>
+  <p class="mt-2 text-sm text-slate">{f.required}</p>
+
+  <div class="mt-7 grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="cf-name" class={label}>{f.name} <span aria-hidden="true" class="text-coral-ink">*</span></label>
+      <input id="cf-name" name="name" type="text" autocomplete="name" required class={input} />
+    </div>
+    <div>
+      <label for="cf-company" class={label}>{f.company}</label>
+      <input id="cf-company" name="company" type="text" autocomplete="organization" class={input} />
+    </div>
+    <div>
+      <label for="cf-email" class={label}>{f.email} <span aria-hidden="true" class="text-coral-ink">*</span></label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" required dir="ltr" class:list={[input, 'rtl:text-right']} />
+    </div>
+    <div>
+      <label for="cf-phone" class={label}>{f.phone} <span class="font-normal text-slate">({f.optional})</span></label>
+      <input id="cf-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" class:list={[input, 'rtl:text-right']} />
+    </div>
+    <div>
+      <label for="cf-country" class={label}>{f.country} <span aria-hidden="true" class="text-coral-ink">*</span></label>
+      <select id="cf-country" name="country" required class={input}>
+        <option value="">{f.select}</option>
+        {f.countries.map((c) => <option>{c}</option>)}
+      </select>
+    </div>
+    <div>
+      <label for="cf-service" class={label}>{f.service} <span aria-hidden="true" class="text-coral-ink">*</span></label>
+      <select id="cf-service" name="service" required class={input}>
+        <option value="">{f.select}</option>
+        {f.services.map((s) => <option>{s}</option>)}
+      </select>
+    </div>
+    <div class="sm:col-span-2">
+      <label for="cf-budget" class={label}>{f.budget}</label>
+      <select id="cf-budget" name="budget" class={input}>
+        <option value="">{f.select}</option>
+        {f.budgets.map((b) => <option>{b}</option>)}
+      </select>
+    </div>
+    <div class="sm:col-span-2">
+      <label for="cf-message" class={label}>{f.message} <span aria-hidden="true" class="text-coral-ink">*</span></label>
+      <textarea id="cf-message" name="message" rows="5" required placeholder={f.messagePlaceholder} class:list={[input, 'resize-y']}></textarea>
+    </div>
+    <!-- Spam honeypot: hidden from people, bots fill it in -->
+    <div class="hidden" aria-hidden="true">
+      <label>Leave empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+    </div>
+  </div>
+
+  <div class="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center">
+    <button type="submit" class="btn btn-primary text-lg" data-submit>
+      {f.submit}
+      <Icon name="arrow-right" class="size-5 rtl:rotate-180" />
+    </button>
+    <p class="text-sm text-slate">{f.privacy}</p>
+  </div>
+
+  <p class="mt-5 hidden rounded-xl p-4 font-semibold" role="status" aria-live="polite" data-status></p>
+
+  <div class="mt-6 border-t border-line pt-6">
+    <button type="button" class="link-arrow text-start" data-whatsapp-send>
+      <Icon name="whatsapp" class="size-5 shrink-0 text-[#128C4A]" />
+      {f.orWhatsapp}
+    </button>
+  </div>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+
+  if (form) {
+    const ds = form.dataset;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const submitLabel = submit.innerHTML;
+
+    const show = (msg: string, ok: boolean) => {
+      status.textContent = msg;
+      status.classList.remove('hidden', 'bg-red-50', 'text-red-800', 'bg-emerald-50', 'text-emerald-900');
+      status.classList.add(...(ok ? ['bg-emerald-50', 'text-emerald-900'] : ['bg-red-50', 'text-red-800']));
+    };
+
+    const fieldLabel = (name: string) =>
+      form.querySelector(`label[for="cf-${name}"]`)?.firstChild?.textContent?.trim() ?? name;
+
+    const summary = () => {
+      const data = new FormData(form);
+      return ['name', 'company', 'email', 'phone', 'country', 'service', 'budget', 'message']
+        .map((k) => [k, String(data.get(k) ?? '').trim()])
+        .filter(([, v]) => v)
+        .map(([k, v]) => `${fieldLabel(k)}: ${v}`)
+        .join('\n');
+    };
+
+    const validate = () => {
+      if (form.checkValidity()) return true;
+      form.reportValidity();
+      form.querySelector<HTMLElement>(':invalid')?.focus();
+      return false;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validate()) return;
+      if ((form.elements.namedItem('_gotcha') as HTMLInputElement)?.value) return;
+
+      // No endpoint configured: open the visitor's email app with the message prefilled
+      if (!ds.endpoint) {
+        const subject = encodeURIComponent(`Quote request — ${(form.elements.namedItem('name') as HTMLInputElement).value}`);
+        window.location.href = `mailto:${ds.email}?subject=${subject}&body=${encodeURIComponent(summary())}`;
+        show(ds.msgMailto!, true);
+        return;
+      }
+
+      submit.disabled = true;
+      submit.textContent = ds.msgSending!;
+      try {
+        const res = await fetch(ds.endpoint, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        show(ds.msgSuccess!, true);
+      } catch {
+        show(ds.msgError!, false);
+      } finally {
+        submit.disabled = false;
+        submit.innerHTML = submitLabel;
+      }
+    });
+
+    form.querySelector('[data-whatsapp-send]')?.addEventListener('click', () => {
+      const text = `${ds.waIntro}\n\n${summary()}`;
+      window.open(`https://wa.me/${ds.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    });
+  }
+</script>

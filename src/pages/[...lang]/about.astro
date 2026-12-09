@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Mark from '../../components/Mark.astro';
+import Icon from '../../components/Icon.astro';
+import { t, langFromParam, langPaths } from '../../i18n';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const lang = langFromParam(Astro.params.lang);
+const d = t(lang);
+const a = d.about;
+const factIcons = ['pin', 'shield', 'globe', 'languages'] as const;
+const valueIcons = ['search', 'pen', 'users', 'zap'] as const;
+---
+
+<BaseLayout lang={lang} title={a.metaTitle} description={a.metaDescription}>
+  <PageHeader eyebrow={a.eyebrow} title={a.title} lead={a.lead} />
+
+  <!-- Story + facts -->
+  <section class="section bg-white" aria-labelledby="story-title">
+    <div class="container-x grid gap-14 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7">
+        <h2 id="story-title" class="h-section">{a.storyTitle}</h2>
+        <div class="mt-6 space-y-5 text-lg leading-relaxed text-slate">
+          {a.story.map((para) => <p>{para}</p>)}
+        </div>
+
+        <div class="mt-12 flex flex-col gap-6 rounded-[var(--radius-card)] bg-mist p-7 sm:flex-row sm:items-center sm:p-9">
+          <Mark float class="size-24 shrink-0" />
+          <div>
+            <h3 class="text-xl font-extrabold">{a.markTitle}</h3>
+            <p class="mt-2 text-slate">{a.markText}</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-5" aria-labelledby="facts-title">
+        <div class="on-dark rounded-[var(--radius-card)] bg-navy p-7 text-white sm:p-9">
+          <h2 id="facts-title" class="text-sm font-bold tracking-wide text-coral uppercase">{a.factsTitle}</h2>
+          <dl class="mt-6 divide-y divide-white/10">
+            {
+              a.facts.map((f, i) => (
+                <div class="flex items-start gap-4 py-5 first:pt-0 last:pb-0">
+                  <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-coral">
+                    <Icon name={factIcons[i] ?? 'sparkle'} class="size-5" />
+                  </span>
+                  <div>
+                    <dt class="text-sm text-haze">{f.label}</dt>
+                    <dd class="mt-0.5 text-lg font-bold">{f.value}</dd>
+                  </div>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section bg-mist" aria-labelledby="values-title">
+    <div class="container-x">
+      <SectionHeading id="values-title" title={a.valuesTitle} />
+      <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          a.values.map((v, i) => (
+            <li class="card p-7">
+              <span class:list={['inline-flex size-12 items-center justify-center rounded-xl', i === 3 ? 'bg-coral text-navy' : 'bg-navy text-white']}>
+                <Icon name={valueIcons[i] ?? 'sparkle'} class="size-6" />
+              </span>
+              <h3 class="mt-5 text-xl font-extrabold">{v.title}</h3>
+              <p class="mt-2 text-slate">{v.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section bg-white" aria-labelledby="process-title">
+    <div class="container-x">
+      <SectionHeading id="process-title" align="center" eyebrow={d.home.process.eyebrow} title={d.home.process.title} lead={d.home.process.lead} />
+      <div class="mt-16">
+        <ProcessSteps lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</BaseLayout>

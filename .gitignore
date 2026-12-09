@@ -1,0 +1,21 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# environment
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Source brand folder (kept locally, not part of the site).
+# It also contains private files (e.g. recovery codes) that must never be committed.
+Website assets/

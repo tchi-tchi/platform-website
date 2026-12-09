@@ -1,0 +1,166 @@
+@import 'tailwindcss';
+
+/* Fonts are self-hosted (no Google Fonts request) for speed and privacy. */
+@import '@fontsource-variable/manrope';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
+
+@theme {
+  /* Brand */
+  --color-navy: #12142b;
+  --color-navy-800: #1c1f3d;
+  --color-navy-700: #2a2d52;
+  --color-coral: #f0573a;
+  /* Darker coral for small text on light backgrounds (5.4:1 on white, AA) */
+  --color-coral-ink: #c2381e;
+  --color-mist: #f4f4f8;
+  /* Neutrals tuned to the navy */
+  --color-ink: #12142b;
+  --color-slate: #555872; /* body text on white: 7:1 */
+  --color-line: #e3e4ee;
+  --color-haze: #b9bbd3; /* muted text on navy: 9:1 */
+
+  --font-sans: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.5rem;
+  --shadow-card: 0 1px 2px rgb(18 20 43 / 0.04), 0 8px 24px -12px rgb(18 20 43 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(18 20 43 / 0.05), 0 24px 48px -20px rgb(18 20 43 / 0.25);
+
+  --animate-float: float 6s ease-in-out infinite;
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(12deg);
+    }
+    50% {
+      transform: translateY(-10px) rotate(16deg);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html[lang='ar'] body {
+    font-family: var(--font-arabic);
+  }
+  /* Arabic reads better with slightly more line height and no negative tracking */
+  html[lang='ar'] :is(h1, h2, h3, h4) {
+    letter-spacing: 0 !important;
+    line-height: 1.35;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-coral);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-coral);
+    color: var(--color-navy);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+  .section {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-sm font-bold tracking-wide text-coral-ink uppercase;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply inline-block size-2.5 rotate-12 rounded-[3px] bg-coral;
+  }
+  .on-dark .eyebrow {
+    @apply text-coral;
+  }
+  html[lang='ar'] .eyebrow {
+    @apply normal-case tracking-normal;
+  }
+
+  .h-display {
+    @apply text-4xl leading-[1.08] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl;
+  }
+  .h-section {
+    @apply text-3xl leading-tight font-extrabold tracking-tight text-balance sm:text-4xl lg:text-[2.75rem];
+  }
+  .lead {
+    @apply text-lg leading-relaxed text-slate sm:text-xl;
+  }
+  .on-dark .lead {
+    @apply text-haze;
+  }
+
+  /* Buttons: coral background uses navy text (5.3:1) to stay AA compliant */
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold whitespace-nowrap transition duration-200 ease-out;
+  }
+  .btn-primary {
+    @apply bg-coral text-navy shadow-[0_8px_24px_-10px_rgb(240_87_58/0.7)] hover:-translate-y-0.5 hover:bg-[#f26a50];
+  }
+  .btn-dark {
+    @apply bg-navy text-white hover:-translate-y-0.5 hover:bg-navy-700;
+  }
+  .btn-outline {
+    @apply border-2 border-navy/15 text-navy hover:border-navy/40 hover:bg-navy/5;
+  }
+  .btn-outline-light {
+    @apply border-2 border-white/25 text-white hover:border-white/60 hover:bg-white/5;
+  }
+  .btn-whatsapp {
+    @apply bg-[#25D366] text-navy hover:-translate-y-0.5 hover:bg-[#3ee07a];
+  }
+
+  .card {
+    @apply rounded-[var(--radius-card)] border border-line bg-white shadow-card;
+  }
+
+  .link-arrow {
+    @apply inline-flex items-center gap-1.5 font-bold text-navy underline decoration-coral decoration-2 underline-offset-[6px] transition hover:decoration-navy;
+  }
+
+  /* Brand motif: faint grid of rounded squares (from the logo mark) */
+  .motif-dark {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Crect x='14' y='14' width='28' height='28' rx='7' fill='%23ffffff' fill-opacity='0.045'/%3E%3C/svg%3E");
+    background-size: 56px 56px;
+  }
+  .motif-light {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Crect x='14' y='14' width='28' height='28' rx='7' fill='%2312142B' fill-opacity='0.035'/%3E%3C/svg%3E");
+    background-size: 56px 56px;
+  }
+  .fade-mask-r {
+    mask-image: radial-gradient(ellipse 70% 80% at 85% 40%, #000 0%, transparent 75%);
+  }
+  .fade-mask-c {
+    mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, #000 0%, transparent 75%);
+  }
+  html[dir='rtl'] .fade-mask-r {
+    mask-image: radial-gradient(ellipse 70% 80% at 15% 40%, #000 0%, transparent 75%);
+  }
+}
