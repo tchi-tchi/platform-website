@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import workerApiDev from './worker/dev-plugin.mjs';
 
 // TODO (to confirm): final production domain. Keep in sync with src/config/site.ts
 const SITE_URL = 'https://www.unlimora.com';
@@ -20,6 +21,7 @@ export default defineConfig({
     }),
   ],
   vite: {
-    plugins: [tailwindcss()],
+    // workerApiDev: lets `npm run dev` answer /api/scan like the live Worker does
+    plugins: [tailwindcss(), workerApiDev()],
   },
 });

@@ -5,8 +5,12 @@
   "compatibility_date": "2026-12-10",
   "workers_dev": false,
   "preview_urls": false,
+  // Serves /api/scan for the Business Scanner; everything else comes straight from ./dist
+  "main": "./worker/index.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page"
   },

@@ -16,6 +16,13 @@ npm run preview   # serve the built site
 npm run check     # type-check
 ```
 
+The free business scan (`/scanner/`) calls `/api/scan`, which runs in a Cloudflare Worker (`worker/index.js`). `npm run dev` runs the same code for you (see `worker/dev-plugin.mjs`), so the scan works locally too. After changing `astro.config.mjs` or `worker/dev-plugin.mjs`, restart `npm run dev`. To try the built site exactly as Cloudflare runs it:
+
+```bash
+npm run build
+npx wrangler dev  # http://localhost:8787
+```
+
 ## Where things live
 
 | What | Where |
@@ -28,6 +35,8 @@ npm run check     # type-check
 | Pages (each built once per language) | `src/pages/[...lang]/*.astro` |
 | Shared sections | `src/components/` |
 | Logos, favicon, social share images | `public/` |
+| Business scanner: questions, scoring, report | `src/components/scanner/scanner.js` (text in the `scanner` section of the JSON files) |
+| Website scan API (`/api/scan`) | `worker/index.js` |
 
 URLs: English at `/`, `/services/`, …; Arabic at `/ar/`, `/ar/services/`, …
 
@@ -46,9 +55,9 @@ Services are in the JSON files: edit `serviceList`.
 
 ## Deploy
 
-- **Netlify**: connect the repo; `netlify.toml` already sets `npm run build` → `dist`.
-- **Vercel**: import the repo; Astro is auto-detected (output `dist`).
-- Any static host: upload the contents of `dist/`.
+Cloudflare Workers, configured in `wrangler.jsonc`. GitHub Actions builds and deploys on push to `develop`, `staging` and `main` (see `.github/workflows/ci-cd.yml`). The Worker (`worker/index.js`) handles only `/api/*`; every other request is served straight from the static files in `dist/`.
+
+The site no longer works on a static-only host (Netlify, Vercel or plain file hosting), because the business scanner needs the Worker.
 
 ## Accessibility & SEO notes
 

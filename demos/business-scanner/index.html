@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unlimora Business Scanner</title>
+<meta name="claude:search" content="An interactive business scanner demo: a business owner enters their business type, size and website, watches a website check for Google search (SEO) and AI assistant visibility (GEO), answers six quick questions about how they run orders, customers, operations and reporting, then gets a digital readiness score out of 100, a two-by-two matrix, scores per area and three recommended next steps. Navy and coral brand colours, English and Arabic with right-to-left layout. Also known as a digital readiness assessment, website grader or evaluation matrix.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f8,#0b0d1f);--card:light-dark(#fff,#171a35);--ink:light-dark(#12142b,#eef0fa);--mute:light-dark(#555872,#b9bbd3);--line:light-dark(#e3e4ee,#2c2f56);--chip:light-dark(#f4f4f8,#22254a);--sel:light-dark(#12142b,#f0573a);--selink:light-dark(#fff,#12142b);--strong:light-dark(#12142b,#c9cbf0);--cink:light-dark(#c2381e,#ff8a70);--navy:#12142b;--coral:#f0573a;--haze:#b9bbd3;--ok:light-dark(#1d7a55,#5fd3a0);--tint:light-dark(#fde9e4,#3a2230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,"IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+:lang(ar) body,body:lang(ar){font-family:"IBM Plex Sans Arabic",Manrope,system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--navy);color:#fff;padding:20px 0 120px}
+.bar1{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font:800 24px/1 Manrope,sans-serif;letter-spacing:-.02em;color:#fff;direction:ltr}
+.logo svg{width:34px;height:34px}
+.lang{background:transparent;border:1px solid rgb(255 255 255/.3);color:#fff;border-radius:999px;min-height:44px;padding:0 18px;font-weight:700}
+.lang:hover{border-color:#fff}
+.hero{margin-top:48px;max-width:760px}
+.kick{color:var(--coral);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.06;margin:0;letter-spacing:-.02em;font-weight:800}
+.hero p.lead{color:var(--haze);font-size:17px;margin:18px 0 0;max-width:66ch}
+.internal{display:inline-block;margin-top:18px;font-size:13px;color:var(--haze);border:1px solid rgb(255 255 255/.18);border-radius:999px;padding:4px 12px}
+main{margin-top:-84px;padding-bottom:56px}
+.tool{background:var(--card);border-radius:28px;box-shadow:0 2px 4px rgb(18 20 43/.05),0 24px 48px -20px rgb(18 20 43/.3);padding:clamp(20px,4vw,44px)}
+ol.steps{list-style:none;margin:0 0 32px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.steps li{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--mute);border-top:4px solid var(--line);padding-top:12px}
+.steps li.on{color:var(--ink);border-color:var(--coral)}
+.steps li.done{color:var(--ink);border-color:var(--strong)}
+.steps .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--chip);font-size:13px}
+.steps .on .n{background:var(--coral);color:var(--navy)}
+.steps .done .n{background:var(--sel);color:var(--selink)}
+@media(max-width:600px){.steps .lb{display:none}}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
+h3{font-size:20px;margin:0 0 12px}
+.q{margin:0 0 30px}
+.qh{font-size:17px;font-weight:700;margin:0 0 12px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:46px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--chip);font-weight:600}
+.chip:hover{border-color:var(--strong)}
+.chip[aria-pressed=true]{background:var(--sel);color:var(--selink);border-color:var(--sel)}
+input[type=text]{width:100%;max-width:520px;min-height:52px;font-size:16px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);direction:ltr}
+:lang(ar) input[type=text]{text-align:right}
+input[type=text]:disabled{opacity:.5}
+.tick{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:600;min-height:44px;cursor:pointer;width:fit-content}
+.tick input{width:22px;height:22px;accent-color:var(--coral)}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+.err{color:var(--cink);font-weight:700;margin:12px 0 0}
+.nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+.btn{min-height:50px;padding:12px 24px;border-radius:999px;border:0;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.pri{background:var(--coral);color:var(--navy)}
+.pri:hover{filter:brightness(1.05)}
+.pri:disabled{opacity:.4;cursor:not-allowed}
+.sec{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.sec:hover{border-color:var(--strong)}
+.grp{margin:0 0 26px}
+.gh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:6px}
+.gh b{font-size:17px}
+.gh span{font-weight:800;font-size:20px}
+ul.rows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:28px}
+.row{display:flex;gap:12px;align-items:flex-start;padding:10px 0}
+.row b{display:block;font-size:15px}
+.row em.crit{font-style:normal;font-size:11px;font-weight:800;color:var(--cink);background:var(--tint);border-radius:6px;padding:1px 6px;margin-inline-start:4px;vertical-align:1px}
+.row small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.ic{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--chip);margin-top:2px}
+.ic svg{width:15px;height:15px}
+.s-ok .ic{background:var(--ok);color:var(--card)}
+.s-no .ic{background:var(--coral);color:var(--navy)}
+.s-wait{opacity:.45}
+.s-wait .ic svg,.s-run .ic svg{display:none}
+.s-run .ic{background:var(--chip);box-shadow:inset 0 0 0 3px var(--coral);animation:pulse .7s ease-in-out infinite alternate}
+@keyframes pulse{to{box-shadow:inset 0 0 0 7px var(--coral)}}
+.sim{font-size:13px;color:var(--mute);background:var(--chip);border-radius:12px;padding:10px 14px;margin:0 0 22px}
+.prog{height:8px;border-radius:99px;background:var(--chip);overflow:hidden;margin:0 0 18px}
+.prog i{display:block;height:100%;background:var(--coral);transition:width .3s}
+.qc{color:var(--mute);font-weight:700;font-size:14px;margin:0 0 6px}
+.opts{display:grid;gap:10px;max-width:640px;margin-top:18px}
+.opt{text-align:start;min-height:56px;padding:14px 18px;border-radius:16px;border:1.5px solid var(--line);background:var(--chip);font-weight:600;display:flex;align-items:center;gap:14px}
+.opt:hover{border-color:var(--strong)}
+.opt .dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--mute)}
+.opt[aria-pressed=true]{border-color:var(--sel);background:var(--card);box-shadow:inset 0 0 0 1px var(--sel)}
+.opt[aria-pressed=true] .dot{border:6px solid var(--coral)}
+.top{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.top{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}}
+.lab{margin:0;font-weight:700;color:var(--mute)}
+.big{margin:4px 0 0;line-height:1;font-weight:800;letter-spacing:-.03em}
+.big b{font-size:clamp(72px,11vw,112px)}
+.big span{font-size:28px;color:var(--mute);margin-inline-start:6px}
+.lvl{display:inline-block;margin:16px 0 8px;font-weight:800;background:var(--tint);color:var(--cink);border-radius:999px;padding:4px 14px}
+.who{color:var(--mute);font-size:14px;margin-top:14px}
+.who bdi{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.mxw{max-width:420px;width:100%}
+.mx{position:relative;aspect-ratio:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.mx div{padding:12px;font-size:13px;font-weight:700;color:var(--mute);background:var(--chip)}
+.mx div:nth-child(2){background:var(--tint);color:var(--cink)}
+.mx div:nth-child(3),.mx div:nth-child(4){display:flex;align-items:flex-end}
+.mx div:nth-child(1),.mx div:nth-child(3){border-inline-end:1px dashed var(--line)}
+.mx div:nth-child(1),.mx div:nth-child(2){border-bottom:1px dashed var(--line)}
+.you{position:absolute;width:22px;height:22px;margin-inline-start:-11px;margin-bottom:-11px;border-radius:50%;background:var(--coral);border:4px solid var(--card);box-shadow:0 4px 14px rgb(18 20 43/.35)}
+.you span{position:absolute;bottom:24px;inset-inline-start:50%;translate:-50% 0;background:var(--navy);color:#fff;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;white-space:nowrap}
+:lang(ar) .you span{translate:50% 0}
+.ax{font-size:13px;font-weight:700;color:var(--mute);margin:8px 0}
+.dims{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin:34px 0}
+.how{border:1.5px solid var(--line);border-radius:18px;padding:4px 20px;margin:0 0 34px}
+.how summary{cursor:pointer;font-weight:800;min-height:48px;display:flex;align-items:center}
+.how ul{margin:0 0 12px;padding-inline-start:20px;color:var(--mute)}
+.how li{margin:6px 0}
+.how .eq{font-weight:800;margin:0 0 16px}
+.dg h3{display:flex;justify-content:space-between;gap:12px;font-size:17px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:4px 12px;align-items:center;margin:12px 0}
+.dr .nm{font-size:15px;font-weight:600}
+.dr .v{font-weight:800;text-align:end}
+.dr .b{grid-column:1/-1;height:10px;border-radius:99px;background:var(--chip);overflow:hidden}
+.dr .b i{display:block;height:100%;border-radius:99px;background:var(--strong)}
+.dr .b i.lo{background:var(--coral)}
+ol.recs{list-style:none;padding:0;margin:0 0 34px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.rec{border:1.5px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column}
+.rec:first-child{border-color:var(--coral)}
+.rec h4{font-size:18px;line-height:1.25;margin:10px 0 8px}
+.rec p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.rec .svc{margin-top:auto;color:var(--ink);font-weight:700;font-size:14px}
+.rec .svc small{display:block;color:var(--mute);font-weight:600;font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--chip);color:var(--mute)}
+.tags .hot{background:var(--coral);color:var(--navy)}
+.cta{background:var(--navy);color:#fff;border-radius:24px;padding:clamp(22px,4vw,40px)}
+.cta h3{font-size:clamp(22px,3vw,30px);color:#fff}
+.cta p{color:var(--haze);max-width:62ch;margin:0 0 20px}
+.cta .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cta .sec{color:#fff;border-color:rgb(255 255 255/.3)}
+.cta .ph{margin:16px 0 0;font-size:14px}
+.cta textarea{width:100%;min-height:150px;margin-top:14px;border-radius:12px;padding:12px;font-size:14px;line-height:1.5;background:#fff;color:#12142b}
+.again{margin-top:22px}
+footer{padding:0 0 40px;color:var(--mute);font-size:13px}
+h1,h2,h3,h4,.big,.logo{font-family:Manrope,"IBM Plex Sans Arabic",sans-serif}
+:lang(ar) :is(h1,h2,h3,h4){font-family:"IBM Plex Sans Arabic",Manrope,sans-serif}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="bar1">
+      <span class="logo" aria-label="Unlimora"><svg viewBox="20 9.8 139.2 139.2" aria-hidden="true"><g fill="#fff"><rect x="25" y="27" width="34" height="34" rx="8"/><rect x="25" y="69" width="34" height="34" rx="8"/><rect x="25" y="111" width="34" height="34" rx="8"/><rect x="67" y="111" width="34" height="34" rx="8"/><rect x="109" y="111" width="34" height="34" rx="8"/><rect x="109" y="69" width="34" height="34" rx="8"/></g><rect x="117" y="17" width="34" height="34" rx="8" fill="#F0573A" transform="rotate(12 134 34)"/></svg>unlimora</span>
+      <button class="lang" id="lang" type="button" lang="ar">العربية</button>
+    </div>
+    <div class="hero">
+      <p class="kick" data-t="kicker">Business Scanner</p>
+      <h1 data-t="title">See where technology can grow your business</h1>
+      <p class="lead" data-t="lead">A 3-minute check of your website, including how visible you are on Google and in AI assistants, and of how you run the business day to day. You get a score, a clear matrix and the first steps to take.</p>
+      <span class="internal" data-t="internal">Internal demo for team discussion. Not a live service yet.</span>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="tool" id="tool" aria-live="polite"></section>
+</main>
+<footer class="wrap"><p data-t="footer">Unlimora · Technology solutions for small and medium businesses in the Middle East · info@unlimora.com</p></footer>
+<script>
+{
+const WA = '962776915539', PHONE = '+962 77 691 5539';
+// [id, group, share of small-business sites that pass (only used to simulate results in this demo), weight]
+// Weight: 3 = critical, 2 = important, 1 = nice to have
+const CHECKS = [['https','seo',.9,3],['title','seo',.9,3],['meta','seo',.55,2],['sitemap','seo',.5,2],['h1','seo',.7,1],['robots','seo',.6,1],['canonical','seo',.45,1],['alt','seo',.4,1],
+  ['ai','geo',.75,3],['schema','geo',.25,2],['facts','geo',.6,2],['llms','geo',.05,1],['faq','geo',.3,1],['social','geo',.25,1],
+  ['mobile','exp',.8,3],['speed','exp',.45,2],['lang','exp',.3,2],['cta','exp',.55,2]];
+const WEB = 0.4, BIZ = 0.6; // share of the overall score
+// Answer index that counts as full marks for each question, by team size (1-5, 6-20, 21-50, 50+).
+// Smaller teams aren't marked down for tools they don't need yet.
+const EXPECT = {
+  s1: [2, 1, 1, 3, 2, 1],
+  s2: [3, 2, 2, 3, 2, 2],
+  s3: [3, 3, 3, 3, 3, 3],
+  s4: [3, 3, 3, 2, 3, 3],
+};
+const GROUPS = ['seo','geo','exp'];
+const TYPES = ['retail','food','health','services','education','other'];
+const SIZES = ['s1','s2','s3','s4'];
+const CHALLENGES = ['customers','orders','manual','numbers','website'];
+const T = {
+en: {
+  dir:'ltr', switchTo:'العربية', switchLang:'ar', join:', ', arrowX:'→', arrowY:'↑',
+  kicker:'Business Scanner',
+  title:'See where technology can grow your business',
+  lead:'A 3-minute check of your website, including how visible you are on Google and in AI assistants, and of how you run the business day to day. You get a score, a clear matrix and the first steps to take.',
+  internal:'Internal demo for team discussion. Not a live service yet.',
+  footer:'Unlimora · Technology solutions for small and medium businesses in the Middle East · info@unlimora.com',
+  steps:['Your business','Website scan','How you work','Your report'],
+  back:'Back', next:'Next', scan:'Scan my website', seeReport:'See my report', restart:'Start a new scan',
+  typeQ:'What kind of business is it?',
+  types:{retail:'Shop or retail',food:'Restaurant or café',health:'Clinic or health',services:'Services or consulting',education:'School or training',other:'Something else'},
+  sizeQ:'How many people work there?',
+  sizes:{s1:'1–5',s2:'6–20',s3:'21–50',s4:'50+'}, people:'{n} people',
+  urlQ:'Website address', noSite:"We don't have a website yet",
+  sampleNote:'Filled in with sample answers. Change any of them.',
+  urlErr:"Enter a website address, or tick the box if you don't have one.",
+  scanTitle:'Checking {host}', scanDone:'Scan complete: {host}',
+  groups:{seo:'Google search (SEO)',geo:'AI assistants (GEO)',exp:'Visitor experience'},
+  simNote:'Demo: the website results are simulated from the address. The live scanner will check the real site from our server.',
+  noSiteTitle:'No website to scan',
+  noSiteText:"Without a website, customers and AI assistants like ChatGPT can't find or recommend you. Your plan will start there.",
+  checks:{
+    https:['Secure connection (HTTPS)','Visitors and Google trust the site'],
+    title:['Page titles','Tell Google what each page is about'],
+    meta:['Search descriptions','The text shown under your link on Google'],
+    h1:['Main headings','One clear heading on each page'],
+    sitemap:['Sitemap','Lists every page so Google finds them'],
+    robots:['Robots file','Tells search engines what they may read'],
+    canonical:['Canonical links','Avoid duplicate pages in Google'],
+    alt:['Image descriptions','Help Google understand your images'],
+    ai:['AI crawlers allowed','ChatGPT, Claude, Gemini and Perplexity can read the site'],
+    llms:['llms.txt summary','A plain summary written for AI assistants'],
+    schema:['Business facts as structured data','Name, location, services and contacts AI can trust'],
+    faq:['Questions and answers','Content AI assistants can quote'],
+    social:['Linked social profiles','Connects the site to your LinkedIn and Instagram'],
+    facts:['Clear contact details','Phone, address and hours as plain text'],
+    mobile:['Works well on phones','Most visitors are on mobile'],
+    speed:['Loads in under 3 seconds','Slow pages lose customers'],
+    lang:['Arabic and English','Both languages, with a right-to-left layout'],
+    cta:['WhatsApp or call button','One tap to contact you']},
+  qCount:'Question {n} of {t}',
+  qs:[
+    {q:'How do customers order, book or buy from you?',o:['In person or by phone only','WhatsApp and Instagram messages','A form on our website','An online store or booking system']},
+    {q:'Where do you keep track of orders and sales?',o:['On paper or from memory','Excel or Google Sheets','Several separate apps','One system for everything']},
+    {q:'How do you follow up with customers after they buy?',o:['We usually don\'t','Personal WhatsApp chats','A contact list we update by hand','A customer system with reminders']},
+    {q:'How many hours a week does your team spend on manual work, like copying data, invoices and reports?',o:['More than 20 hours','10 to 20 hours','5 to 10 hours','Less than 5 hours']},
+    {q:'Do your tools share data with each other?',o:['We don\'t use digital tools','No, we copy data between them','Some of them are connected','Yes, everything is connected']},
+    {q:'How do you check how the business is doing?',o:['Gut feeling and experience','Monthly, from Excel or the accountant','Reports we put together when needed','A live dashboard']}],
+  challengeQ:"What's your biggest challenge right now?",
+  challenges:{customers:'Getting new customers',orders:'Managing orders and stock',manual:'Too much manual work',numbers:'No clear numbers',website:'Our website doesn\'t bring results'},
+  scoreLabel:'Digital readiness',
+  levels:['Starting out','Developing','Advanced','Digitally ready'],
+  levelText:['There are big, quick wins: the right first steps will save time and bring new customers.','You have a base to build on. Connecting your tools and improving your visibility comes next.','You\'re ahead of most businesses. A few targeted upgrades will make the difference.','You\'re digitally ready. Focus on automation and growth.'],
+  matrixTitle:'Where you stand', xAxis:'Online visibility', yAxis:'How you run the business',
+  quads:{he:'Efficient, but hard to find',ready:'Digitally ready',hm:'Hidden and manual',vm:'Visible, but manual'},
+  you:'You', dimsTitle:'Your scores', crit:'Critical',
+  howTitle:'How your score is calculated',
+  howWeb:'Website, 40% of your score: 18 checks in three areas. Critical checks count three times, important ones twice and the rest once.',
+  howBiz:'Your business, 60% of your score: each answer scores from 0 to 100. What counts as good depends on your team size, so a small team isn\'t marked down for tools it doesn\'t need yet.',
+  howLevels:'Levels:',
+  howYou:'Your result: website {v} × 40% + business {b} × 60% = {all}.',
+  dims:{seo:'Google search (SEO)',geo:'AI assistants (GEO)',exp:'Visitor experience',sales:'Sales and orders',cust:'Customer follow-up',ops:'Operations and automation',data:'Data and reporting'},
+  recTitle:'Your first three steps', startHere:'Start here', why:'Score {s}/100', hit:'Your biggest challenge', helps:'How Unlimora helps',
+  missing:'Missing: {list}.',
+  recs:{
+    site:['Launch a bilingual business website','Without a website, customers and AI assistants can\'t find or recommend you. Start with a fast site in Arabic and English.','Business websites'],
+    seo:['Fix the basics Google needs','Quick fixes that help you show up in search results.','Business websites · Care & maintenance'],
+    geo:['Get mentioned in AI answers','People now ask ChatGPT and Gemini which business to choose. Make your site easy for them to read and quote.','Business websites, with AI visibility'],
+    exp:['Make the site fast and mobile-first','Most visitors decide in seconds, on a phone.','Business websites'],
+    orders:['Take orders and bookings online','Orders arrive through messages and calls, so they are easy to miss and hard to track. An online store or booking system works for you around the clock.','E-commerce stores · Web & mobile apps'],
+    central:['Bring orders and sales into one system','Your orders and sales live in different places. One system shows everything, and your team stops copying data.','Web & mobile apps'],
+    cust:['Follow up with customers automatically','Returning customers cost the least to win. Simple reminders and an organised customer list bring them back.','Web & mobile apps'],
+    ops:['Automate the repetitive work','Your team spends hours every week on manual tasks. Connecting and automating your tools gives that time back.','Web & mobile apps'],
+    data:['See your numbers on one dashboard','Decisions are easier with live numbers: sales, orders and customers on one screen.','Web & mobile apps'],
+    care:['Keep your lead and build on it','Your base is strong. Monthly care keeps everything secure, fast and up to date, with steady improvements.','Care & maintenance']},
+  ctaTitle:'Get your free transformation plan',
+  ctaText:'We\'ll go through your results with you on a short call, then send a clear plan with priorities and a fixed quote.',
+  wa:'Send my results on WhatsApp', copy:'Copy my results', copied:'Copied', copyFail:'Couldn\'t copy automatically. Select the text below and copy it.',
+  phone:'WhatsApp: {phone}',
+  sumIntro:'Hi Unlimora! I used the Business Scanner. My results:', sumBiz:'Business', sumSite:'Website', sumScore:'Digital readiness', sumSteps:'Suggested first steps'
+},
+ar: {
+  dir:'rtl', switchTo:'English', switchLang:'en', join:'، ', arrowX:'←', arrowY:'↑',
+  kicker:'فاحص الأعمال',
+  title:'اكتشف أين يمكن للتقنية أن تنمّي أعمالك',
+  lead:'فحص خلال 3 دقائق لموقعك الإلكتروني، يشمل ظهورك على Google وفي مساعدات الذكاء الاصطناعي، ولطريقة إدارة أعمالك يومياً. تحصل على نتيجة، ومصفوفة واضحة، وأولى الخطوات التي تبدأ بها.',
+  internal:'نموذج تجريبي داخلي لنقاش الفريق، وليس خدمة متاحة بعد.',
+  footer:'أنليمورا · حلول تقنية للشركات الصغيرة والمتوسطة في الشرق الأوسط · info@unlimora.com',
+  steps:['نشاطك','فحص الموقع','طريقة عملك','تقريرك'],
+  back:'رجوع', next:'التالي', scan:'افحص موقعي', seeReport:'اعرض تقريري', restart:'ابدأ فحصاً جديداً',
+  typeQ:'ما نوع نشاطك التجاري؟',
+  types:{retail:'متجر أو بيع بالتجزئة',food:'مطعم أو مقهى',health:'عيادة أو رعاية صحية',services:'خدمات أو استشارات',education:'مدرسة أو تدريب',other:'نشاط آخر'},
+  sizeQ:'كم شخصاً يعمل لديك؟',
+  sizes:{s1:'1–5',s2:'6–20',s3:'21–50',s4:'+50'}, people:'عدد الموظفين: {n}',
+  urlQ:'عنوان الموقع الإلكتروني', noSite:'ليس لدينا موقع إلكتروني بعد',
+  sampleNote:'الحقول معبّأة بإجابات تجريبية، ويمكنك تغيير أيٍّ منها.',
+  urlErr:'أدخل عنوان الموقع، أو اختر «ليس لدينا موقع إلكتروني بعد».',
+  scanTitle:'جارٍ فحص {host}', scanDone:'اكتمل فحص {host}',
+  groups:{seo:'البحث في Google (SEO)',geo:'مساعدات الذكاء الاصطناعي (GEO)',exp:'تجربة الزائر'},
+  simNote:'نموذج تجريبي: نتائج الموقع هنا محاكاة مبنية على العنوان. النسخة الفعلية ستفحص الموقع الحقيقي من خادمنا.',
+  noSiteTitle:'لا يوجد موقع لفحصه',
+  noSiteText:'من دون موقع إلكتروني، لا يستطيع العملاء ولا مساعدات الذكاء الاصطناعي مثل ChatGPT العثور عليك أو ترشيحك. ستبدأ خطتك من هنا.',
+  checks:{
+    https:['اتصال آمن (HTTPS)','يثق به الزوار وGoogle'],
+    title:['عناوين الصفحات','تخبر Google بموضوع كل صفحة'],
+    meta:['أوصاف البحث','النص الذي يظهر تحت رابطك في Google'],
+    h1:['العناوين الرئيسية','عنوان واضح واحد في كل صفحة'],
+    sitemap:['خريطة الموقع','تسرد كل الصفحات ليجدها Google'],
+    robots:['ملف robots','يحدد لمحركات البحث ما يمكنها قراءته'],
+    canonical:['الروابط الأساسية (canonical)','تمنع تكرار الصفحات في Google'],
+    alt:['وصف الصور','يساعد Google على فهم صورك'],
+    ai:['السماح لزواحف الذكاء الاصطناعي','يستطيع ChatGPT وClaude وGemini وPerplexity قراءة الموقع'],
+    llms:['ملخص llms.txt','ملخص واضح مكتوب لمساعدات الذكاء الاصطناعي'],
+    schema:['بيانات النشاط المنظّمة','الاسم والموقع والخدمات ووسائل التواصل بصيغة موثوقة'],
+    faq:['أسئلة وأجوبة','محتوى يمكن لمساعدات الذكاء الاصطناعي اقتباسه'],
+    social:['ربط حسابات التواصل','يربط الموقع بحساباتك على LinkedIn وInstagram'],
+    facts:['بيانات تواصل واضحة','الهاتف والعنوان وساعات العمل كنص واضح'],
+    mobile:['مناسب للجوال','معظم الزوار يتصفحون من هواتفهم'],
+    speed:['يُحمَّل في أقل من 3 ثوانٍ','الصفحات البطيئة تخسر العملاء'],
+    lang:['العربية والإنجليزية','اللغتان مع تصميم من اليمين لليسار'],
+    cta:['زر واتساب أو اتصال','تواصل معك بلمسة واحدة']},
+  qCount:'السؤال {n} من {t}',
+  qs:[
+    {q:'كيف يطلب العملاء أو يحجزون أو يشترون منك؟',o:['حضورياً أو بالهاتف فقط','رسائل واتساب وإنستغرام','نموذج على موقعنا','متجر إلكتروني أو نظام حجوزات']},
+    {q:'أين تتابع الطلبات والمبيعات؟',o:['على الورق أو بالذاكرة','Excel أو Google Sheets','عدة تطبيقات منفصلة','نظام واحد لكل شيء']},
+    {q:'كيف تتابع العملاء بعد الشراء؟',o:['غالباً لا نتابعهم','محادثات واتساب شخصية','قائمة عملاء نحدّثها يدوياً','نظام عملاء مع تذكيرات']},
+    {q:'كم ساعة أسبوعياً يقضيها فريقك في أعمال يدوية، مثل نسخ البيانات والفواتير والتقارير؟',o:['أكثر من 20 ساعة','من 10 إلى 20 ساعة','من 5 إلى 10 ساعات','أقل من 5 ساعات']},
+    {q:'هل تتبادل أدواتك البيانات فيما بينها؟',o:['لا نستخدم أدوات رقمية','لا، ننسخ البيانات بينها يدوياً','بعضها مرتبط','نعم، كلها مترابطة']},
+    {q:'كيف تعرف أداء أعمالك؟',o:['بالإحساس والخبرة','شهرياً من Excel أو المحاسب','تقارير نعدّها عند الحاجة','لوحة بيانات مباشرة']}],
+  challengeQ:'ما أكبر تحدٍّ تواجهه الآن؟',
+  challenges:{customers:'جذب عملاء جدد',orders:'إدارة الطلبات والمخزون',manual:'كثرة العمل اليدوي',numbers:'غياب أرقام واضحة',website:'موقعنا لا يحقق نتائج'},
+  scoreLabel:'الجاهزية الرقمية',
+  levels:['في البداية','في طور النمو','متقدّم','جاهز رقمياً'],
+  levelText:['أمامك مكاسب كبيرة وسريعة: الخطوات الأولى الصحيحة ستوفّر الوقت وتجلب عملاء جدداً.','لديك أساس تبني عليه. الخطوة التالية هي ربط أدواتك وتحسين ظهورك.','أنت متقدّم على معظم الشركات. بعض التحسينات المدروسة ستصنع الفرق.','أنت جاهز رقمياً. ركّز على الأتمتة والنمو.'],
+  matrixTitle:'أين تقف الآن', xAxis:'الظهور على الإنترنت', yAxis:'طريقة إدارة الأعمال',
+  quads:{he:'منظّم لكن يصعب إيجاده',ready:'جاهز رقمياً',hm:'غير ظاهر ويدوي',vm:'ظاهر لكن يدوي'},
+  you:'أنت', dimsTitle:'نتائجك بالتفصيل', crit:'أساسي',
+  howTitle:'كيف تُحسب نتيجتك',
+  howWeb:'الموقع، 40% من النتيجة: 18 فحصاً في ثلاثة مجالات. الفحوص الأساسية تُحسب ثلاث مرات، والمهمة مرتين، والباقي مرة واحدة.',
+  howBiz:'أعمالك، 60% من النتيجة: كل إجابة تُقيَّم من 0 إلى 100. ويعتمد المستوى الجيد على حجم فريقك، فلا يُحاسَب الفريق الصغير على أدوات لا يحتاجها بعد.',
+  howLevels:'المستويات:',
+  howYou:'نتيجتك: الموقع {v} × 40% + الأعمال {b} × 60% = {all}.',
+  dims:{seo:'البحث في Google (SEO)',geo:'مساعدات الذكاء الاصطناعي (GEO)',exp:'تجربة الزائر',sales:'المبيعات والطلبات',cust:'متابعة العملاء',ops:'العمليات والأتمتة',data:'البيانات والتقارير'},
+  recTitle:'أول ثلاث خطوات لك', startHere:'ابدأ من هنا', why:'النتيجة {s}/100', hit:'أكبر تحدٍّ لديك', helps:'كيف تساعدك أنليمورا',
+  missing:'ينقص موقعك: {list}.',
+  recs:{
+    site:['أطلق موقعاً إلكترونياً بلغتين','من دون موقع، لا يستطيع العملاء ولا مساعدات الذكاء الاصطناعي العثور عليك أو ترشيحك. ابدأ بموقع سريع بالعربية والإنجليزية.','مواقع الشركات'],
+    seo:['أصلح الأساسيات التي يحتاجها Google','إصلاحات سريعة تساعدك على الظهور في نتائج البحث.','مواقع الشركات · الرعاية والصيانة'],
+    geo:['اظهر في إجابات الذكاء الاصطناعي','صار الناس يسألون ChatGPT وGemini عن النشاط الذي يختارونه. اجعل موقعك سهل القراءة والاقتباس بالنسبة لهم.','مواقع الشركات مع الظهور في الذكاء الاصطناعي'],
+    exp:['اجعل موقعك سريعاً ومناسباً للجوال','معظم الزوار يقرّرون خلال ثوانٍ، ومن هواتفهم.','مواقع الشركات'],
+    orders:['استقبل الطلبات والحجوزات عبر الإنترنت','تصلك الطلبات عبر الرسائل والمكالمات، فيسهل أن تضيع ويصعب تتبّعها. متجر إلكتروني أو نظام حجوزات يعمل لأجلك على مدار الساعة.','المتاجر الإلكترونية · تطبيقات الويب والجوال'],
+    central:['اجمع الطلبات والمبيعات في نظام واحد','طلباتك ومبيعاتك موزّعة في أماكن مختلفة. نظام واحد يعرض كل شيء، ويتوقف فريقك عن نسخ البيانات.','تطبيقات الويب والجوال'],
+    cust:['تابع عملاءك تلقائياً','العميل العائد هو الأقل تكلفة. تذكيرات بسيطة وقائمة عملاء منظّمة تعيده إليك.','تطبيقات الويب والجوال'],
+    ops:['أتمت الأعمال المتكررة','يقضي فريقك ساعات كل أسبوع في مهام يدوية. ربط أدواتك وأتمتتها يعيد إليك هذا الوقت.','تطبيقات الويب والجوال'],
+    data:['شاهد أرقامك في لوحة واحدة','القرارات أسهل مع أرقام مباشرة: المبيعات والطلبات والعملاء في شاشة واحدة.','تطبيقات الويب والجوال'],
+    care:['حافظ على تقدّمك وابنِ عليه','أساسك قوي. الرعاية الشهرية تبقي كل شيء آمناً وسريعاً ومحدّثاً، مع تحسينات مستمرة.','الرعاية والصيانة']},
+  ctaTitle:'احصل على خطة تطوير مجانية',
+  ctaText:'نراجع نتائجك معك في مكالمة قصيرة، ثم نرسل لك خطة واضحة بالأولويات وعرض سعر ثابت.',
+  wa:'أرسل نتائجي عبر واتساب', copy:'انسخ نتائجي', copied:'تم النسخ', copyFail:'تعذّر النسخ تلقائياً. حدّد النص أدناه وانسخه.',
+  phone:'واتساب: {phone}',
+  sumIntro:'مرحباً أنليمورا! استخدمت فاحص الأعمال، وهذه نتائجي:', sumBiz:'النشاط', sumSite:'الموقع', sumScore:'الجاهزية الرقمية', sumSteps:'الخطوات الأولى المقترحة'
+}};
+
+const KEY = 'unlimora-scanner-v1';
+const fresh = () => ({ lang: 'en', step: 0, type: 'food', size: 's2', url: 'www.example-cafe.com', noSite: false, ans: [null, null, null, null, null, null, null], q: 0, scan: null });
+let S = fresh();
+try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && Array.isArray(v.ans)) S = Object.assign(fresh(), v); } catch (e) {}
+if (S.scan) S.scan.shown = CHECKS.length;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const tr = () => T[S.lang];
+// Keeps ranges like 6–20 in reading order inside Arabic text
+const iso = (s) => '\u2066' + s + '\u2069';
+const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
+const hostOf = (u) => u.trim().replace(/^https?:\/\//i, '').replace(/[\/?#].*$/, '').toLowerCase();
+const okIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const noIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+
+// Same address, same simulated result
+function seeded(str) {
+  let h = 2166136261;
+  for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+  return () => { h += 0x6d2b79f5; let x = h; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+}
+
+function scores() {
+  const d = {};
+  for (const g of GROUPS) {
+    if (S.noSite || !S.scan) { d[g] = 0; continue; }
+    const cs = CHECKS.filter((c) => c[1] === g);
+    const total = cs.reduce((n, c) => n + c[3], 0);
+    d[g] = Math.round((100 * cs.filter((c) => S.scan.res[c[0]]).reduce((n, c) => n + c[3], 0)) / total);
+  }
+  const exp = EXPECT[S.size] || EXPECT.s3;
+  const a = (i) => (S.ans[i] == null ? 0 : Math.min(100, Math.round((100 * S.ans[i]) / exp[i])));
+  d.sales = Math.round((a(0) + a(1)) / 2);
+  d.cust = a(2);
+  d.ops = Math.round((a(3) + a(4)) / 2);
+  d.data = a(5);
+  const vis = Math.round((d.seo + d.geo + d.exp) / 3);
+  const run = Math.round((d.sales + d.cust + d.ops + d.data) / 4);
+  return { d, a, vis, run, all: Math.round(WEB * vis + BIZ * run) };
+}
+const levelOf = (n) => (n < 40 ? 0 : n < 60 ? 1 : n < 80 ? 2 : 3);
+
+function recs(sc) {
+  const r = tr();
+  const map = { customers: ['site', 'seo', 'geo', 'cust'], orders: ['orders', 'central'], manual: ['ops', 'central'], numbers: ['data'], website: ['site', 'seo', 'geo', 'exp'] };
+  const hits = map[CHALLENGES[S.ans[6]]] || [];
+  const out = [];
+  const add = (id, score, list) => out.push({ id, score, list, hit: hits.includes(id), p: 100 - score + (hits.includes(id) ? 30 : 0) });
+  if (S.noSite) add('site', 0);
+  else for (const g of GROUPS) if (sc.d[g] < 75) add(g, sc.d[g], CHECKS.filter((c) => c[1] === g && !S.scan.res[c[0]]).sort((x, y) => y[3] - x[3]).slice(0, 3).map((c) => r.checks[c[0]][0]));
+  if (sc.a(0) < 67) add('orders', sc.a(0));
+  if (sc.a(1) < 67) add('central', sc.a(1));
+  if (sc.d.cust < 67) add('cust', sc.d.cust);
+  if (sc.d.ops < 67) add('ops', sc.d.ops);
+  if (sc.d.data < 67) add('data', sc.d.data);
+  out.sort((x, y) => y.p - x.p);
+  const top = out.slice(0, 3);
+  if (!top.length) top.push({ id: 'care', score: sc.all, hit: false });
+  return top;
+}
+
+function summary(sc, rs) {
+  const r = tr();
+  return [
+    r.sumIntro,
+    `${r.sumBiz}: ${r.types[S.type]} (${fill(r.people, { n: iso(r.sizes[S.size]) })})`,
+    `${r.sumSite}: ${S.noSite ? r.noSite : S.scan.host}`,
+    `${r.sumScore}: ${sc.all}/100 (${r.levels[levelOf(sc.all)]})`,
+    ...Object.keys(r.dims).map((k) => `- ${r.dims[k]}: ${sc.d[k]}`),
+    `${r.sumSteps}:`,
+    ...rs.map((x, i) => `${i + 1}. ${r.recs[x.id][0]}`),
+  ].join('\n');
+}
+
+/* ---------- views ---------- */
+function vBusiness() {
+  const r = tr();
+  const chips = (list, key, labels) => list.map((k) => `<button type="button" class="chip" data-act="${key}" data-v="${k}" aria-pressed="${S[key] === k}"><bdi>${esc(labels[k])}</bdi></button>`).join('');
+  return `<h2>${esc(r.steps[0])}</h2>
+  <div class="q"><span class="qh" id="tq">${esc(r.typeQ)}</span><div class="chips" role="group" aria-labelledby="tq">${chips(TYPES, 'type', r.types)}</div></div>
+  <div class="q"><span class="qh" id="sq">${esc(r.sizeQ)}</span><div class="chips" role="group" aria-labelledby="sq">${chips(SIZES, 'size', r.sizes)}</div></div>
+  <div class="q"><label class="qh" for="url">${esc(r.urlQ)}</label>
+    <input type="text" id="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="www.yourbusiness.com" value="${esc(S.url)}" ${S.noSite ? 'disabled' : ''}>
+    <label class="tick"><input type="checkbox" id="nosite" ${S.noSite ? 'checked' : ''}> ${esc(r.noSite)}</label>
+    <p class="err" id="err" hidden>${esc(r.urlErr)}</p>
+    <p class="note">${esc(r.sampleNote)}</p></div>
+  <div class="nav"><span></span><button type="button" class="btn pri" data-act="go1">${esc(S.noSite ? r.next : r.scan)}</button></div>`;
+}
+
+function rowState(i) {
+  const sc = S.scan;
+  if (i < sc.shown) return sc.res[CHECKS[i][0]] ? 's-ok' : 's-no';
+  return i === sc.shown ? 's-run' : 's-wait';
+}
+function vScan() {
+  const r = tr();
+  let body;
+  if (S.noSite) {
+    body = `<h2>${esc(r.noSiteTitle)}</h2><p class="note" style="font-size:16px;max-width:62ch">${esc(r.noSiteText)}</p>`;
+  } else {
+    const done = S.scan.shown >= CHECKS.length;
+    const sc = scores();
+    body = `<h2 id="scanh">${esc(fill(done ? r.scanDone : r.scanTitle, { host: S.scan.host }))}</h2><p class="sim">${esc(r.simNote)}</p>` +
+      GROUPS.map((g) => `<div class="grp"><div class="gh"><b>${esc(r.groups[g])}</b><span data-g="${g}">${done ? sc.d[g] + '/100' : ''}</span></div><ul class="rows">` +
+        CHECKS.map((c, i) => (c[1] !== g ? '' : `<li class="row ${rowState(i)}" id="c${i}"><span class="ic">${S.scan.res[c[0]] ? okIcon : noIcon}</span><span><b>${esc(r.checks[c[0]][0])}${c[3] === 3 ? ` <em class="crit">${esc(r.crit)}</em>` : ''}</b><small>${esc(r.checks[c[0]][1])}</small></span></li>`)).join('') +
+        `</ul></div>`).join('');
+  }
+  const ready = S.noSite || S.scan.shown >= CHECKS.length;
+  return body + `<div class="nav"><button type="button" class="btn sec" data-act="to0">${esc(r.back)}</button><button type="button" class="btn pri" id="go2" data-act="go2" ${ready ? '' : 'disabled'}>${esc(r.next)}</button></div>`;
+}
+
+function vQuestions() {
+  const r = tr();
+  const total = r.qs.length + 1;
+  const q = S.q < r.qs.length ? r.qs[S.q] : { q: r.challengeQ, o: CHALLENGES.map((k) => r.challenges[k]) };
+  const answered = S.ans.filter((x) => x != null).length;
+  const last = S.q === total - 1;
+  return `<div class="prog" aria-hidden="true"><i style="width:${Math.round((100 * answered) / total)}%"></i></div>
+  <p class="qc">${esc(fill(r.qCount, { n: S.q + 1, t: total }))}</p>
+  <h2 id="qh">${esc(q.q)}</h2>
+  <div class="opts" role="group" aria-labelledby="qh">${q.o.map((o, i) => `<button type="button" class="opt" data-act="ans" data-v="${i}" aria-pressed="${S.ans[S.q] === i}"><span class="dot"></span>${esc(o)}</button>`).join('')}</div>
+  <div class="nav"><button type="button" class="btn sec" data-act="qback">${esc(r.back)}</button><button type="button" class="btn pri" data-act="qnext" ${S.ans[S.q] == null ? 'disabled' : ''}>${esc(last ? r.seeReport : r.next)}</button></div>`;
+}
+
+function vReport() {
+  const r = tr();
+  const sc = scores();
+  const lv = levelOf(sc.all);
+  const rs = recs(sc);
+  const dimRow = (k) => `<div class="dr"><span class="nm">${esc(r.dims[k])}</span><span class="v">${sc.d[k]}</span><span class="b"><i class="${sc.d[k] < 50 ? 'lo' : ''}" style="width:${Math.max(sc.d[k], 2)}%"></i></span></div>`;
+  const recCard = (x, i) => {
+    const [title, text, svc] = r.recs[x.id];
+    const extra = x.list && x.list.length ? ' ' + fill(r.missing, { list: x.list.join(r.join) }) : '';
+    return `<li class="rec"><div class="tags">${i === 0 ? `<span class="hot">${esc(r.startHere)}</span>` : ''}${x.id !== 'care' ? `<span>${esc(fill(r.why, { s: x.score }))}</span>` : ''}${x.hit ? `<span>${esc(r.hit)}</span>` : ''}</div>
+      <h4>${esc(title)}</h4><p>${esc(text + extra)}</p><p class="svc"><small>${esc(r.helps)}</small>${esc(svc)}</p></li>`;
+  };
+  const text = summary(sc, rs);
+  const quad = (k) => `<div>${esc(r.quads[k])}</div>`;
+  return `<div class="top">
+    <div>
+      <p class="lab">${esc(r.scoreLabel)}</p>
+      <p class="big"><b>${sc.all}</b><span>/100</span></p>
+      <span class="lvl">${esc(r.levels[lv])}</span>
+      <p style="font-size:17px;margin:6px 0 0;max-width:46ch">${esc(r.levelText[lv])}</p>
+      <p class="who">${esc(r.types[S.type])} · ${esc(fill(r.people, { n: iso(r.sizes[S.size]) }))} · <bdi>${esc(S.noSite ? r.noSite : S.scan.host)}</bdi></p>
+    </div>
+    <div class="mxw">
+      <h3>${esc(r.matrixTitle)}</h3>
+      <p class="ax">${esc(r.arrowY + ' ' + r.yAxis)}</p>
+      <div class="mx">${quad('he')}${quad('ready')}${quad('hm')}${quad('vm')}
+        <span class="you" style="inset-inline-start:${Math.min(Math.max(sc.vis, 4), 96)}%;bottom:${Math.min(Math.max(sc.run, 4), 96)}%"><span>${esc(r.you)}</span></span></div>
+      <p class="ax" style="text-align:end">${esc(r.xAxis + ' ' + r.arrowX)}</p>
+    </div>
+  </div>
+  <div class="dims">
+    <div class="dg"><h3><span>${esc(r.xAxis)}</span><span>${sc.vis}</span></h3>${['seo', 'geo', 'exp'].map(dimRow).join('')}</div>
+    <div class="dg"><h3><span>${esc(r.yAxis)}</span><span>${sc.run}</span></h3>${['sales', 'cust', 'ops', 'data'].map(dimRow).join('')}</div>
+  </div>
+  <details class="how"><summary>${esc(r.howTitle)}</summary>
+    <ul>
+      <li>${esc(r.howWeb)}</li>
+      <li>${esc(r.howBiz)}</li>
+      <li>${esc(r.howLevels + ' ' + r.levels.map((l, i) => `${['0–39', '40–59', '60–79', '80–100'][i]} ${l}`).join(r.join) + '.')}</li>
+    </ul>
+    <p class="eq">${esc(fill(r.howYou, { v: sc.vis, b: sc.run, all: sc.all }))}</p>
+  </details>
+  <h2>${esc(r.recTitle)}</h2>
+  <ol class="recs">${rs.map(recCard).join('')}</ol>
+  <div class="cta">
+    <h3>${esc(r.ctaTitle)}</h3>
+    <p>${esc(r.ctaText)}</p>
+    <div class="acts">
+      <a class="btn pri" href="https://wa.me/${WA}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${esc(r.wa)}</a>
+      <button type="button" class="btn sec" data-act="copy" id="copy">${esc(r.copy)}</button>
+    </div>
+    <p class="ph">${esc(fill(r.phone, { phone: '' }))}<bdi dir="ltr">${PHONE}</bdi></p>
+    <p class="ph" id="cfail" hidden>${esc(r.copyFail)}</p>
+    <textarea id="sumtext" readonly hidden>${esc(text)}</textarea>
+  </div>
+  <button type="button" class="btn sec again" data-act="restart">${esc(r.restart)}</button>`;
+}
+
+/* ---------- render ---------- */
+const tool = document.getElementById('tool');
+let timer = null;
+function render(focus) {
+  const r = tr();
+  document.documentElement.lang = S.lang;
+  document.documentElement.dir = r.dir;
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = r[el.dataset.t]; });
+  const lb = document.getElementById('lang');
+  lb.textContent = r.switchTo;
+  lb.lang = r.switchLang;
+  const steps = `<ol class="steps">${r.steps.map((s, i) => `<li class="${i === S.step ? 'on' : i < S.step ? 'done' : ''}" ${i === S.step ? 'aria-current="step"' : ''}><span class="n">${i < S.step ? okIcon.replace('<svg', '<svg width="13" height="13"') : i + 1}</span><span class="lb">${esc(s)}</span></li>`).join('')}</ol>`;
+  tool.innerHTML = steps + [vBusiness, vScan, vQuestions, vReport][S.step]();
+  save();
+  if (focus) { const h = tool.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } tool.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+}
+
+function startScan() {
+  const host = hostOf(S.url);
+  if (!S.scan || S.scan.host !== host) {
+    const rnd = seeded(host);
+    const res = {};
+    for (const [id, , p] of CHECKS) res[id] = rnd() < p;
+    S.scan = { host, res, shown: 0 };
+  }
+  S.step = 1;
+  render(true);
+  clearInterval(timer);
+  if (S.scan.shown >= CHECKS.length) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { S.scan.shown = CHECKS.length; render(); return; }
+  timer = setInterval(() => {
+    if (S.step !== 1 || !S.scan) { clearInterval(timer); return; }
+    S.scan.shown++;
+    if (S.scan.shown >= CHECKS.length) { clearInterval(timer); render(); return; }
+    for (let i = Math.max(0, S.scan.shown - 1); i <= S.scan.shown; i++) { const el = document.getElementById('c' + i); if (el) el.className = 'row ' + rowState(i); }
+  }, 170);
+}
+
+tool.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const act = b.dataset.act, v = b.dataset.v;
+  if (act === 'type' || act === 'size') { S[act] = v; render(); return; }
+  if (act === 'go1') {
+    if (!S.noSite && !hostOf(S.url).includes('.')) { document.getElementById('err').hidden = false; document.getElementById('url').focus(); return; }
+    if (S.noSite) { S.step = 1; render(true); } else startScan();
+    return;
+  }
+  if (act === 'to0') { clearInterval(timer); if (S.scan && S.scan.shown < CHECKS.length) S.scan = null; S.step = 0; render(true); return; }
+  if (act === 'go2') { S.step = 2; render(true); return; }
+  if (act === 'ans') {
+    S.ans[S.q] = +v; render();
+    const total = tr().qs.length + 1;
+    if (S.q < total - 1) setTimeout(() => { if (S.step === 2) { S.q++; render(true); } }, 260);
+    return;
+  }
+  if (act === 'qnext') { if (S.q < tr().qs.length) { S.q++; render(true); } else { S.step = 3; render(true); } return; }
+  if (act === 'qback') { if (S.q > 0) S.q--; else S.step = 1; render(true); return; }
+  if (act === 'copy') {
+    const txt = document.getElementById('sumtext');
+    const fail = () => { document.getElementById('cfail').hidden = false; txt.hidden = false; txt.select(); };
+    try {
+      navigator.clipboard.writeText(txt.value).then(() => { b.textContent = tr().copied; }, fail);
+    } catch (err) { fail(); }
+    return;
+  }
+  if (act === 'restart') { const lang = S.lang; S = fresh(); S.lang = lang; S.url = ''; render(true); }
+});
+
+tool.addEventListener('input', (e) => {
+  if (e.target.id === 'url') { S.url = e.target.value; document.getElementById('err').hidden = true; save(); }
+});
+tool.addEventListener('change', (e) => {
+  if (e.target.id === 'nosite') { S.noSite = e.target.checked; render(); }
+});
+document.getElementById('lang').addEventListener('click', () => { S.lang = tr().switchLang; render(); });
+
+if (S.step >= 1 && !S.noSite && !S.scan) S.step = 0;
+render();
+}
+</script>
+</body>
+</html>
