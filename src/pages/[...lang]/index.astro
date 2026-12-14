@@ -4,6 +4,7 @@ import Hero from '../../components/home/Hero.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import ProcessSteps from '../../components/ProcessSteps.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import Faq from '../../components/Faq.astro';
 import Icon from '../../components/Icon.astro';
 import Mark from '../../components/Mark.astro';
 import { serviceIcon, whyIcons } from '../../components/serviceIcons';
@@ -18,7 +19,7 @@ const d = t(lang);
 const home = d.home;
 ---
 
-<BaseLayout lang={lang} title={home.metaTitle} description={home.metaDescription}>
+<BaseLayout lang={lang} title={home.metaTitle} description={home.metaDescription} faq>
   <Hero lang={lang} />
 
   <!-- Services overview -->
@@ -102,6 +103,8 @@ const home = d.home;
       </ul>
     </div>
   </section>
+
+  <Faq lang={lang} />
 
   <CtaBand lang={lang} />
 </BaseLayout>

@@ -14,8 +14,7 @@ export const site = {
   whatsapp: '962789427211',
   social: {
     linkedin: 'https://www.linkedin.com/company/unlimora',
-    // PLACEHOLDER: Instagram profile
-    instagram: 'https://www.instagram.com/unlimora',
+    instagram: 'https://www.instagram.com/unlimora_tech/',
   },
   /**
    * Contact form endpoint (static hosting has no server).

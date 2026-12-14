@@ -5,15 +5,20 @@ import Footer from '../components/Footer.astro';
 import WhatsAppFab from '../components/WhatsAppFab.astro';
 import { t, dir, localize, stripLang, type Lang } from '../i18n';
 import { site } from '../config/site';
+import { pageGraph, type PageType } from '../lib/seo';
 
 interface Props {
   lang: Lang;
   title: string;
   description: string;
   noindex?: boolean;
+  /** schema.org page type for structured data */
+  pageType?: PageType;
+  /** Page shows the FAQ section: describe it as an FAQPage too */
+  faq?: boolean;
 }
 
-const { lang, title, description, noindex = false } = Astro.props;
+const { lang, title, description, noindex = false, pageType = 'WebPage', faq = false } = Astro.props;
 const d = t(lang);
 
 // Same page in both languages, for hreflang + canonical
@@ -24,31 +29,7 @@ const enUrl = new URL(localize(basePath, 'en'), origin).href;
 const arUrl = new URL(localize(basePath, 'ar'), origin).href;
 const ogImage = new URL(lang === 'ar' ? '/og/og-ar.png' : '/og/og-en.png', origin).href;
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: 'Unlimora',
-  url: origin,
-  logo: new URL('/brand/unlimora-app-icon.png', origin).href,
-  image: ogImage,
-  slogan: d.meta.slogan,
-  description: d.meta.description,
-  email: site.email,
-  telephone: `+${site.whatsapp}`,
-  address: { '@type': 'PostalAddress', addressLocality: 'Amman', addressCountry: 'JO' },
-  areaServed: ['AE', 'SA', 'QA', 'KW', 'BH', 'OM', 'JO'],
-  knowsLanguage: ['en', 'ar'],
-  sameAs: [site.social.linkedin, site.social.instagram],
-  priceRange: '$$',
-};
-
-// Tells Google the site name to show next to the icon in search results
-const websiteLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'Unlimora',
-  url: `${origin}/`,
-};
+const jsonLd = pageGraph({ lang, url: canonical, title, description, type: pageType, faq });
 ---
 
 <!doctype html>
@@ -89,7 +70,6 @@ const websiteLd = {
     <meta name="twitter:image" content={ogImage} />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    <script type="application/ld+json" set:html={JSON.stringify(websiteLd)} />
   </head>
   <body class="flex min-h-dvh flex-col">
     <a
