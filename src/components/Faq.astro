@@ -1,0 +1,37 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import Icon from './Icon.astro';
+import { t, type Lang } from '../i18n';
+import { faqItems } from '../lib/seo';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const f = t(lang).faq;
+// Answers stay in the HTML even when collapsed, so search engines and AI assistants can read them.
+const items = faqItems(lang);
+---
+
+<section class="section bg-mist" aria-labelledby="faq-title">
+  <div class="container-x grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <SectionHeading id="faq-title" eyebrow={f.eyebrow} title={f.title} lead={f.lead} />
+    </div>
+    <div class="space-y-3 lg:col-span-8">
+      {
+        items.map((item, i) => (
+          <details class="group card overflow-hidden" open={i === 0}>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 p-6 text-lg font-bold [&::-webkit-details-marker]:hidden">
+              <h3>{item.q}</h3>
+              <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-navy transition group-open:rotate-45 group-open:bg-coral">
+                <Icon name="plus" class="size-4" />
+              </span>
+            </summary>
+            <p class="-mt-1 px-6 pb-6 text-slate">{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
