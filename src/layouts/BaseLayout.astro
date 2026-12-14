@@ -41,6 +41,14 @@ const jsonLd = {
   sameAs: [site.social.linkedin, site.social.instagram],
   priceRange: '$$',
 };
+
+// Tells Google the site name to show next to the icon in search results
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Unlimora',
+  url: `${origin}/`,
+};
 ---
 
 <!doctype html>
@@ -57,8 +65,10 @@ const jsonLd = {
     <link rel="alternate" hreflang="x-default" href={enUrl} />
 
     <meta name="theme-color" content="#12142B" />
+    <!-- Google shows a square icon whose size is a multiple of 48px (here 48 in the .ico and 192) -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
@@ -79,6 +89,7 @@ const jsonLd = {
     <meta name="twitter:image" content={ogImage} />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteLd)} />
   </head>
   <body class="flex min-h-dvh flex-col">
     <a

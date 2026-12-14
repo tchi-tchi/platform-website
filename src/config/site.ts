@@ -9,10 +9,9 @@ export const site = {
   // PLACEHOLDER: final production domain (no trailing slash)
   url: 'https://www.unlimora.com',
   email: 'info@unlimora.com',
-  // PLACEHOLDER: phone in display format
-  phoneDisplay: '+962 7X XXX XXXX',
-  // PLACEHOLDER: WhatsApp number in international format, digits only (no +, spaces or dashes)
-  whatsapp: '962700000000',
+  phoneDisplay: '+962 78 942 7211',
+  // WhatsApp number in international format, digits only (no +, spaces or dashes)
+  whatsapp: '962789427211',
   social: {
     linkedin: 'https://www.linkedin.com/company/unlimora',
     // PLACEHOLDER: Instagram profile
