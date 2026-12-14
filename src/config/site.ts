@@ -25,6 +25,20 @@ export const site = {
   location: {
     team: 'Amman, Jordan',
   },
+  /**
+   * Visitor analytics. Leave an ID empty to switch that tool off.
+   * Tracking only runs on the live domain (`url` above), and only after the visitor
+   * accepts the cookie banner. Setup steps: README → "Analytics".
+   */
+  analytics: {
+    // Google Analytics 4 → Admin → Data streams → Web → Measurement ID (looks like G-XXXXXXXXXX)
+    ga4: '',
+    // Microsoft Clarity → Settings → Overview → Project ID (about 10 letters and numbers)
+    clarity: '',
+    // Google Search Console "HTML tag" verification code: only the content="..." value.
+    // Not needed if you verify with a DNS record in Cloudflare.
+    googleSiteVerification: '',
+  },
 } as const;
 
 /** WhatsApp click-to-chat link with an optional pre-filled message. */

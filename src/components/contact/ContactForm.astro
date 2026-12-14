@@ -8,6 +8,8 @@ interface Props {
 }
 const { lang } = Astro.props;
 const f = t(lang).contact.form;
+// English names of the dropdown choices, so analytics reports don't split by language
+const fEn = t('en').contact.form;
 
 const input =
   'mt-2 block w-full rounded-xl border border-[#c9cadb] bg-white px-4 py-3 text-base text-ink placeholder:text-[#7a7d95] transition focus:border-navy focus:ring-2 focus:ring-coral/40 focus:outline-none';
@@ -20,6 +22,7 @@ const label = 'block font-bold text-navy';
   action={site.formEndpoint || `mailto:${site.email}`}
   enctype={site.formEndpoint ? 'multipart/form-data' : 'text/plain'}
   data-contact-form
+  data-clarity-mask="true"
   data-endpoint={site.formEndpoint}
   data-email={site.email}
   data-whatsapp={site.whatsapp}
@@ -54,21 +57,21 @@ const label = 'block font-bold text-navy';
       <label for="cf-country" class={label}>{f.country} <span aria-hidden="true" class="text-coral-ink">*</span></label>
       <select id="cf-country" name="country" required class={input}>
         <option value="">{f.select}</option>
-        {f.countries.map((c) => <option>{c}</option>)}
+        {f.countries.map((c, i) => <option data-en={fEn.countries[i]}>{c}</option>)}
       </select>
     </div>
     <div>
       <label for="cf-service" class={label}>{f.service} <span aria-hidden="true" class="text-coral-ink">*</span></label>
       <select id="cf-service" name="service" required class={input}>
         <option value="">{f.select}</option>
-        {f.services.map((s) => <option>{s}</option>)}
+        {f.services.map((s, i) => <option data-en={fEn.services[i]}>{s}</option>)}
       </select>
     </div>
     <div class="sm:col-span-2">
       <label for="cf-budget" class={label}>{f.budget}</label>
       <select id="cf-budget" name="budget" class={input}>
         <option value="">{f.select}</option>
-        {f.budgets.map((b) => <option>{b}</option>)}
+        {f.budgets.map((b, i) => <option data-en={fEn.budgets[i]}>{b}</option>)}
       </select>
     </div>
     <div class="sm:col-span-2">
@@ -126,6 +129,17 @@ const label = 'block font-bold text-navy';
         .join('\n');
     };
 
+    // Analytics (src/components/Analytics.astro): only the choices from the dropdowns, never name, email, phone or message
+    const trackLead = (method: string) => {
+      const pick = (k: string) => {
+        const sel = form.elements.namedItem(k) as HTMLSelectElement | null;
+        const opt = sel?.selectedIndex ? sel.options[sel.selectedIndex] : null;
+        return opt ? opt.dataset.en || opt.text : undefined;
+      };
+      const params = { method, lead_service: pick('service'), lead_budget: pick('budget'), lead_country: pick('country') };
+      window.dispatchEvent(new CustomEvent('unl:track', { detail: { name: 'generate_lead', params } }));
+    };
+
     const validate = () => {
       if (form.checkValidity()) return true;
       form.reportValidity();
@@ -141,6 +155,7 @@ const label = 'block font-bold text-navy';
       // No endpoint configured: open the visitor's email app with the message prefilled
       if (!ds.endpoint) {
         const subject = encodeURIComponent(`Quote request — ${(form.elements.namedItem('name') as HTMLInputElement).value}`);
+        trackLead('email_app');
         window.location.href = `mailto:${ds.email}?subject=${subject}&body=${encodeURIComponent(summary())}`;
         show(ds.msgMailto!, true);
         return;
@@ -155,6 +170,7 @@ const label = 'block font-bold text-navy';
           headers: { Accept: 'application/json' },
         });
         if (!res.ok) throw new Error(String(res.status));
+        trackLead('form');
         form.reset();
         show(ds.msgSuccess!, true);
       } catch {
@@ -166,6 +182,7 @@ const label = 'block font-bold text-navy';
     });
 
     form.querySelector('[data-whatsapp-send]')?.addEventListener('click', () => {
+      trackLead('whatsapp');
       const text = `${ds.waIntro}\n\n${summary()}`;
       window.open(`https://wa.me/${ds.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     });

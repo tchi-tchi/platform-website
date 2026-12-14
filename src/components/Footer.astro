@@ -9,6 +9,7 @@ interface Props {
 const { lang } = Astro.props;
 const d = t(lang);
 const year = new Date().getFullYear();
+const analyticsOn = Boolean(site.analytics.ga4 || site.analytics.clarity);
 
 const companyLinks = [
   { href: routes.scanner, label: d.nav.scanner },
@@ -91,7 +92,16 @@ const companyLinks = [
     </div>
 
     <div class="mt-14 flex flex-col gap-3 border-t border-white/10 pt-8 text-sm text-haze sm:flex-row sm:items-center sm:justify-between">
-      <p>© {year} Unlimora. {d.footer.rights}</p>
+      <p>
+        © {year} Unlimora. {d.footer.rights}
+        {
+          analyticsOn && (
+            <button type="button" class="ms-3 underline underline-offset-4 transition hover:text-white" data-consent-open>
+              {d.consent.settings}
+            </button>
+          )
+        }
+      </p>
       <p class="inline-flex items-center gap-1.5"><Icon name="pin" class="size-4" />{d.footer.team}</p>
     </div>
   </div>

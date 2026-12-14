@@ -1,0 +1,47 @@
+---
+/**
+ * Visitor analytics: Google Analytics 4 + Microsoft Clarity, loaded only after the visitor
+ * accepts the cookie banner, and only on the live domain (elsewhere events are logged to
+ * the browser console so they can be checked). Browser code: src/scripts/analytics.ts.
+ * Renders nothing while both IDs in src/config/site.ts are empty.
+ *
+ * Other scripts report events without knowing about this file:
+ *   window.dispatchEvent(new CustomEvent('unl:track', { detail: { name, params } }))
+ * Clicks on WhatsApp/phone/email links, buttons, social links and the language switch are
+ * tracked automatically.
+ */
+import { t, type Lang } from '../i18n';
+import { site } from '../config/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = t(lang).consent;
+const { ga4, clarity } = site.analytics;
+const enabled = Boolean(ga4 || clarity);
+const config = JSON.stringify({ ga4, clarity, host: new URL(site.url).hostname });
+---
+
+{
+  enabled && (
+    <>
+      <script type="application/json" id="unl-analytics" set:html={config} />
+      <div id="unl-consent" role="region" aria-label={c.label} tabindex="-1" hidden class="fixed inset-x-3 bottom-3 z-[60] outline-none sm:inset-x-auto sm:start-6 sm:bottom-6 sm:max-w-md">
+        <div class="rounded-2xl border border-line bg-white p-5 shadow-[0_20px_50px_-12px_rgb(18_20_43/0.45)] sm:p-6">
+          <h2 class="text-lg font-extrabold text-navy">{c.title}</h2>
+          <p class="mt-2 text-[15px] leading-relaxed text-slate">{c.text}</p>
+          <div class="mt-4 flex gap-3">
+            <button type="button" class="btn btn-primary min-h-11 flex-1 px-4 py-2.5" data-consent="accept">
+              {c.accept}
+            </button>
+            <button type="button" class="btn btn-outline min-h-11 flex-1 px-4 py-2.5" data-consent="decline">
+              {c.decline}
+            </button>
+          </div>
+        </div>
+      </div>
+      <script src="../scripts/analytics.ts" />
+    </>
+  )
+}
