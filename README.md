@@ -2,7 +2,7 @@
 
 Marketing site for Unlimora: bilingual (English + Arabic with full RTL), static, fast.
 
-Built with [Astro](https://astro.build) + [Tailwind CSS v4](https://tailwindcss.com). The output is plain HTML/CSS with a few tiny scripts (mobile menu, work filter, contact form).
+Built with [Astro](https://astro.build) + [Tailwind CSS v4](https://tailwindcss.com). The output is plain HTML/CSS with a few tiny scripts (mobile menu, contact form).
 
 ## Run it
 
@@ -31,7 +31,7 @@ npm run check     # type-check
 
 URLs: English at `/`, `/services/`, …; Arabic at `/ar/`, `/ar/services/`, …
 
-Services and sample projects are in the JSON files: edit `serviceList` and `work.cases`.
+Services are in the JSON files: edit `serviceList`.
 
 ## Before launch: placeholders to confirm
 
@@ -41,7 +41,7 @@ Services and sample projects are in the JSON files: edit `serviceList` and `work
 - [ ] **Contact form endpoint**: `formEndpoint` in `src/config/site.ts`. Create a free form at Formspree (or Getform/Basin) and paste the URL. Until then, "Send message" opens the visitor's email app with the message pre-filled, and the WhatsApp option always works.
 - [ ] **Details** I proposed: care service contents, "reply within two business days": both JSON files
 - [ ] **Arabic brand name**: Arabic text uses «أنليمورا». Change it in `ar.json` if you prefer another spelling or Latin "Unlimora"
-- [ ] **Sample projects** on the Work page are clearly labelled "Sample project". Replace them with real case studies when available.
+- [ ] **Work page**: removed until there are real projects to show. To bring it back, restore `src/pages/[...lang]/work.astro` and `src/components/work/CaseThumb.astro` from git history.
 - [ ] **Share images** (`public/og/og-en.png`, `og-ar.png`) show "unlimora.com". Regenerate them if the domain differs.
 
 ## Deploy
