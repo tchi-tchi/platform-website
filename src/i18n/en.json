@@ -8,6 +8,7 @@
   "nav": {
     "home": "Home",
     "services": "Services",
+    "scanner": "Free scan",
     "about": "About",
     "contact": "Contact",
     "menu": "Menu",
@@ -196,6 +197,312 @@
       { "title": "Partnership", "text": "We treat your business like our own and stay reachable long after launch." },
       { "title": "Momentum", "text": "We move quickly and keep things simple, so you start seeing results sooner." }
     ]
+  },
+  "scanner": {
+    "metaTitle": "Free business & website scanner | Unlimora",
+    "metaDescription": "Check your website's visibility on Google and in AI assistants like ChatGPT, and see how ready your business is for technology. Free, 3 minutes, in Arabic and English.",
+    "eyebrow": "Free business scanner",
+    "title": "See where technology can grow your business",
+    "lead": "A 3-minute check of your website, including how visible you are on Google and in AI assistants, and of how you run the business day to day. You get a score, a clear matrix and the first steps to take.",
+    "privacy": "Your answers stay in your browser until you choose to send them to us. For the website check, we only read your site's public pages.",
+    "steps": [
+      "Your business",
+      "Website scan",
+      "How you work",
+      "Your report"
+    ],
+    "back": "Back",
+    "next": "Next",
+    "scan": "Scan my website",
+    "seeReport": "See my report",
+    "restart": "Start a new scan",
+    "typeQ": "What kind of business is it?",
+    "types": {
+      "retail": "Shop or retail",
+      "food": "Restaurant or café",
+      "health": "Clinic or health",
+      "services": "Services or consulting",
+      "education": "School or training",
+      "other": "Something else"
+    },
+    "sizeQ": "How many people work there?",
+    "sizes": {
+      "s1": "1–5",
+      "s2": "6–20",
+      "s3": "21–50",
+      "s4": "50+"
+    },
+    "people": "{n} people",
+    "urlQ": "Website address",
+    "noSite": "We don't have a website yet",
+    "chooseErr": "Choose your type of business and team size.",
+    "urlErr": "Enter your website address, or tick the box if you don't have one.",
+    "invalid": "This doesn't look like a public website address. Check it and try again.",
+    "scanTitle": "Checking {host}",
+    "scanDone": "Scan complete: {host}",
+    "scanWait": "This usually takes a few seconds.",
+    "failTitle": "We couldn't check {host}",
+    "failText": "The site may be down, or it may block automated checks. Check the address and try again.",
+    "retry": "Try again",
+    "change": "Change the address",
+    "groups": {
+      "seo": "Google search (SEO)",
+      "geo": "AI assistants (GEO)",
+      "exp": "Visitor experience"
+    },
+    "crit": "Critical",
+    "noSiteTitle": "No website to scan",
+    "noSiteText": "Without a website, customers and AI assistants like ChatGPT can't find or recommend you. Your plan will start there.",
+    "checks": {
+      "https": [
+        "Secure connection (HTTPS)",
+        "Visitors and Google trust the site"
+      ],
+      "title": [
+        "Page title",
+        "Tells Google what the page is about"
+      ],
+      "meta": [
+        "Search description",
+        "The text shown under your link on Google"
+      ],
+      "sitemap": [
+        "Sitemap",
+        "Lists every page so Google finds them"
+      ],
+      "h1": [
+        "Main heading",
+        "One clear heading on the page"
+      ],
+      "robots": [
+        "Robots file",
+        "Tells search engines what they may read"
+      ],
+      "canonical": [
+        "Canonical link",
+        "Avoids duplicate pages in Google"
+      ],
+      "alt": [
+        "Image descriptions",
+        "Help Google understand your images"
+      ],
+      "ai": [
+        "AI crawlers allowed",
+        "ChatGPT, Claude, Gemini and Perplexity may read the site"
+      ],
+      "schema": [
+        "Business facts as structured data",
+        "Name, location, services and contacts AI can trust"
+      ],
+      "facts": [
+        "Clear contact details",
+        "Phone, email or address on the page"
+      ],
+      "llms": [
+        "llms.txt summary",
+        "A plain summary written for AI assistants"
+      ],
+      "faq": [
+        "Questions and answers",
+        "Content AI assistants can quote"
+      ],
+      "social": [
+        "Linked social profiles",
+        "Connects the site to your social media accounts"
+      ],
+      "mobile": [
+        "Works well on phones",
+        "Most visitors are on mobile"
+      ],
+      "speed": [
+        "Responds in under 1.5 seconds",
+        "Slow pages lose customers"
+      ],
+      "lang": [
+        "Arabic and English",
+        "Both language versions are linked"
+      ],
+      "cta": [
+        "WhatsApp or call button",
+        "One tap to contact you"
+      ]
+    },
+    "qCount": "Question {n} of {t}",
+    "qs": [
+      {
+        "q": "How do customers order, book or buy from you?",
+        "o": [
+          "In person or by phone only",
+          "WhatsApp and Instagram messages",
+          "A form on our website",
+          "An online store or booking system"
+        ]
+      },
+      {
+        "q": "Where do you keep track of orders and sales?",
+        "o": [
+          "On paper or from memory",
+          "Excel or Google Sheets",
+          "Several separate apps",
+          "One system for everything"
+        ]
+      },
+      {
+        "q": "How do you follow up with customers after they buy?",
+        "o": [
+          "We usually don't",
+          "Personal WhatsApp chats",
+          "A contact list we update by hand",
+          "A customer system with reminders"
+        ]
+      },
+      {
+        "q": "How many hours a week does your team spend on manual work, like copying data, invoices and reports?",
+        "o": [
+          "More than 20 hours",
+          "10 to 20 hours",
+          "5 to 10 hours",
+          "Less than 5 hours"
+        ]
+      },
+      {
+        "q": "Do your tools share data with each other?",
+        "o": [
+          "We don't use digital tools",
+          "No, we copy data between them",
+          "Some of them are connected",
+          "Yes, everything is connected"
+        ]
+      },
+      {
+        "q": "How do you check how the business is doing?",
+        "o": [
+          "Gut feeling and experience",
+          "Monthly, from Excel or the accountant",
+          "Reports we put together when needed",
+          "A live dashboard"
+        ]
+      }
+    ],
+    "challengeQ": "What's your biggest challenge right now?",
+    "challenges": {
+      "customers": "Getting new customers",
+      "orders": "Managing orders and stock",
+      "manual": "Too much manual work",
+      "numbers": "No clear numbers",
+      "website": "Our website doesn't bring results"
+    },
+    "scoreLabel": "Digital readiness",
+    "levels": [
+      "Starting out",
+      "Developing",
+      "Advanced",
+      "Digitally ready"
+    ],
+    "levelText": [
+      "There are big, quick wins: the right first steps will save time and bring new customers.",
+      "You have a base to build on. Connecting your tools and improving your visibility comes next.",
+      "You're ahead of most businesses. A few targeted upgrades will make the difference.",
+      "You're digitally ready. Focus on automation and growth."
+    ],
+    "matrixTitle": "Where you stand",
+    "xAxis": "Online visibility",
+    "yAxis": "How you run the business",
+    "quads": {
+      "he": "Efficient, but hard to find",
+      "ready": "Digitally ready",
+      "hm": "Hidden and manual",
+      "vm": "Visible, but manual"
+    },
+    "you": "You",
+    "dimsTitle": "Your scores",
+    "dims": {
+      "seo": "Google search (SEO)",
+      "geo": "AI assistants (GEO)",
+      "exp": "Visitor experience",
+      "sales": "Sales and orders",
+      "cust": "Customer follow-up",
+      "ops": "Operations and automation",
+      "data": "Data and reporting"
+    },
+    "howTitle": "How your score is calculated",
+    "howWeb": "Website, 40% of your score: 18 checks in three areas. Critical checks count three times, important ones twice and the rest once.",
+    "howBiz": "Your business, 60% of your score: each answer scores from 0 to 100. What counts as good depends on your team size, so a small team isn't marked down for tools it doesn't need yet.",
+    "howLevels": "Levels:",
+    "howYou": "Your result: website {v} × 40% + business {b} × 60% = {all}.",
+    "recTitle": "Your first three steps",
+    "startHere": "Start here",
+    "why": "Score {s}/100",
+    "hit": "Your biggest challenge",
+    "helps": "How Unlimora helps",
+    "missing": "Missing: {list}.",
+    "recs": {
+      "site": [
+        "Launch a bilingual business website",
+        "Without a website, customers and AI assistants can't find or recommend you. Start with a fast site in Arabic and English.",
+        "Business websites"
+      ],
+      "seo": [
+        "Fix the basics Google needs",
+        "Quick fixes that help you show up in search results.",
+        "Business websites · Care & maintenance"
+      ],
+      "geo": [
+        "Get mentioned in AI answers",
+        "People now ask ChatGPT and Gemini which business to choose. Make your site easy for them to read and quote.",
+        "Business websites, with AI visibility"
+      ],
+      "exp": [
+        "Make the site fast and mobile-first",
+        "Most visitors decide in seconds, on a phone.",
+        "Business websites"
+      ],
+      "orders": [
+        "Take orders and bookings online",
+        "Orders arrive through messages and calls, so they are easy to miss and hard to track. An online store or booking system works for you around the clock.",
+        "E-commerce stores · Web & mobile apps"
+      ],
+      "central": [
+        "Bring orders and sales into one system",
+        "Your orders and sales live in different places. One system shows everything, and your team stops copying data.",
+        "Web & mobile apps"
+      ],
+      "cust": [
+        "Follow up with customers automatically",
+        "Returning customers cost the least to win. Simple reminders and an organised customer list bring them back.",
+        "Web & mobile apps"
+      ],
+      "ops": [
+        "Automate the repetitive work",
+        "Your team spends hours every week on manual tasks. Connecting and automating your tools gives that time back.",
+        "Web & mobile apps"
+      ],
+      "data": [
+        "See your numbers on one dashboard",
+        "Decisions are easier with live numbers: sales, orders and customers on one screen.",
+        "Web & mobile apps"
+      ],
+      "care": [
+        "Keep your lead and build on it",
+        "Your base is strong. Monthly care keeps everything secure, fast and up to date, with steady improvements.",
+        "Care & maintenance"
+      ]
+    },
+    "ctaTitle": "Get your free transformation plan",
+    "ctaText": "We'll go through your results with you on a short call, then send a clear plan with priorities and a fixed quote.",
+    "wa": "Send my results on WhatsApp",
+    "copy": "Copy my results",
+    "copied": "Copied",
+    "copyFail": "Couldn't copy automatically. Select the text below and copy it.",
+    "phone": "WhatsApp:",
+    "sumIntro": "Hi Unlimora! I used the Business Scanner. My results:",
+    "sumBiz": "Business",
+    "sumSite": "Website",
+    "sumScore": "Digital readiness",
+    "sumSteps": "Suggested first steps",
+    "join": ", ",
+    "arrowX": "→",
+    "arrowY": "↑"
   },
   "contact": {
     "metaTitle": "Contact Unlimora | Get a free quote",
