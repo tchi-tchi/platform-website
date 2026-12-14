@@ -3,12 +3,11 @@
     "locale": "en_US",
     "siteName": "Unlimora",
     "slogan": "From idea to online, without limits.",
-    "description": "Unlimora builds custom websites, online stores and apps for small and medium businesses across the Gulf and MENA. Clear pricing, Arabic & English, support after launch."
+    "description": "Unlimora builds technology solutions for small and medium businesses across the Middle East. Clear pricing, Arabic & English, support after launch."
   },
   "nav": {
     "home": "Home",
     "services": "Services",
-    "work": "Work",
     "about": "About",
     "contact": "Contact",
     "menu": "Menu",
@@ -32,13 +31,13 @@
     "phone": "Phone"
   },
   "home": {
-    "metaTitle": "Unlimora | Websites, online stores & apps for growing businesses",
-    "metaDescription": "Custom websites, online stores and apps for small and medium businesses across MENA. Clear, fixed quotes. Arabic & English.",
+    "metaTitle": "Unlimora | Tech solutions for small & medium businesses in the Middle East",
+    "metaDescription": "Technology solutions for small and medium businesses across the Middle East. Clear, fixed quotes. Arabic & English.",
     "hero": {
-      "eyebrow": "Websites · Online stores · Apps",
+      "eyebrow": "Tech solutions for small & medium businesses",
       "titleStart": "From idea to online,",
       "titleAccent": "without limits.",
-      "lead": "We design and build custom websites, online stores and apps for small and medium businesses across the Gulf and MENA. Fast, affordable, in Arabic and English, and built to grow with you.",
+      "lead": "We build technology solutions that help small and medium businesses across the Middle East work smarter and grow. Fast, affordable, in Arabic and English, and built to scale with you.",
       "points": ["A clear, fixed quote before you commit", "Arabic & English, fully RTL", "Support that continues after launch"],
       "mockLabel": "Illustration of a website and a mobile app designed by Unlimora"
     },
@@ -54,7 +53,7 @@
     },
     "why": {
       "eyebrow": "Why Unlimora",
-      "title": "Big-agency quality, sized for growing businesses",
+      "title": "Big-agency quality, sized for small and medium businesses",
       "lead": "We started Unlimora to give small and medium businesses the digital presence they deserve without the big-agency price tag.",
       "items": [
         { "title": "Clear, honest pricing", "text": "A written, fixed quote before we start. No hidden fees, no surprise invoices." },
@@ -69,6 +68,22 @@
       "title": "Ready to take your business online?",
       "lead": "Tell us about your idea. You'll get a clear plan and a free quote within two business days."
     }
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions businesses ask us",
+    "lead": "Short answers about what we do, who we work with and how projects run.",
+    "items": [
+      { "q": "What does Unlimora do?", "a": "Unlimora is a technology studio based in Amman, Jordan. We build technology solutions for small and medium businesses across the Middle East: business websites, e-commerce stores, web and mobile apps, and monthly care and maintenance." },
+      { "q": "Who is Unlimora for?", "a": "Small and medium businesses in the Middle East that want to work smarter and grow with technology, from new businesses that need a professional presence to established companies with a manual process to automate." },
+      { "q": "Which countries do you work with?", "a": "Our team is in Amman, Jordan, and we work with clients across the Middle East, including Jordan, the Gulf countries and Egypt." },
+      { "q": "Do you build in Arabic and English?", "a": "Yes. Every project can be bilingual, with proper right-to-left layouts and copy that reads naturally in both languages." },
+      { "q": "How much does a project cost?", "a": "Every project is priced individually. After a free discovery call, we send a written, fixed quote. No hidden fees and no surprise invoices." },
+      { "q": "How long does a project take?", "a": "It depends on the scope. Your quote includes a clear timeline with milestones, and we show you progress at every step." },
+      { "q": "Do I own my website and code?", "a": "Yes. Your domain, content, design and code belong to you, and every account is set up in your name." },
+      { "q": "Do you offer support after launch?", "a": "Yes. Our care and maintenance service covers hosting, updates, security monitoring and backups, with a real person on WhatsApp when you need help." },
+      { "q": "How do I get started?", "a": "Message us on WhatsApp at {phone}, email {email}, or send the form on our contact page. We reply within two business days with next steps and a free quote." }
+    ]
   },
   "process": {
     "steps": [
@@ -143,41 +158,24 @@
   ],
   "services": {
     "metaTitle": "Services | Websites, e-commerce, apps & care | Unlimora",
-    "metaDescription": "Business websites, e-commerce stores, web & mobile apps and monthly care plans for SMBs in the Gulf and MENA. Arabic & English, mobile-first, built to grow.",
+    "metaDescription": "Business websites, e-commerce stores, web & mobile apps and monthly care plans for small and medium businesses in the Middle East. Arabic & English, mobile-first, built to grow.",
     "eyebrow": "Services",
     "title": "Digital products built around your business",
     "lead": "From your first website to a full online store or custom app, we handle design, development and everything after launch.",
     "includes": "What's included",
     "idealFor": "Ideal for",
     "priceNote": "Priced per project after a free discovery call",
+    "audience": "Small and medium businesses in the Middle East",
+    "knowsAbout": ["Technology solutions for small and medium businesses", "Website design and development", "E-commerce stores", "Web and mobile app development", "Website hosting and maintenance", "Arabic and English (right-to-left) websites"],
     "extrasTitle": "Also available",
     "extras": ["Domain and business email setup", "Logo and brand refresh", "Copywriting in Arabic & English", "Product photography guidance", "Google Ads and social media setup", "Migration from an old website"]
   },
-  "work": {
-    "metaTitle": "Work | Sample projects | Unlimora",
-    "metaDescription": "Sample websites, online stores and apps showing how Unlimora helps small and medium businesses grow online.",
-    "eyebrow": "Work",
-    "title": "The kind of work we do",
-    "lead": "We're a new studio. These sample projects show the type of websites, stores and apps we build. Full client case studies are coming soon.",
-    "badge": "Sample project",
-    "filterAll": "All",
-    "cases": [
-      { "title": "Specialty coffee online store", "category": "E-commerce", "country": "UAE", "summary": "A bilingual store with subscriptions, local delivery slots and Apple Pay.", "tags": ["Online store", "Arabic & English", "Payments"], "theme": "coral", "type": "store" },
-      { "title": "Dental clinic website with bookings", "category": "Website", "country": "Saudi Arabia", "summary": "A calm, trustworthy site with online appointment requests and WhatsApp follow-up.", "tags": ["Website", "Bookings", "SEO"], "theme": "navy", "type": "website" },
-      { "title": "Restaurant ordering web app", "category": "App", "country": "Jordan", "summary": "QR menu and pickup ordering that sends orders straight to the kitchen tablet.", "tags": ["Web app", "Ordering", "Dashboard"], "theme": "mist", "type": "app" },
-      { "title": "Abaya boutique storefront", "category": "E-commerce", "country": "Kuwait", "summary": "A visual-first catalogue with size guides, wishlists and cash on delivery.", "tags": ["Online store", "Mobile-first"], "theme": "navy", "type": "store" },
-      { "title": "Engineering consultancy website", "category": "Website", "country": "Qatar", "summary": "A professional bilingual site that presents projects and generates tender enquiries.", "tags": ["Website", "Lead generation"], "theme": "mist", "type": "website" },
-      { "title": "Fitness studio booking app", "category": "App", "country": "UAE", "summary": "Class schedules, memberships and reminders in one simple mobile app.", "tags": ["Mobile app", "Bookings"], "theme": "coral", "type": "app" }
-    ],
-    "ctaTitle": "Your project could be next",
-    "ctaLead": "We're taking on a small number of new clients each month. Let's talk about yours."
-  },
   "about": {
     "metaTitle": "About Unlimora | A digital studio in Amman, Jordan",
-    "metaDescription": "Unlimora is a digital studio helping small and medium businesses in the Gulf and MENA grow online. Our team is based in Amman, Jordan.",
+    "metaDescription": "Unlimora is a technology studio helping small and medium businesses in the Middle East grow with the right tech solutions. Our team is based in Amman, Jordan.",
     "eyebrow": "About us",
-    "title": "We help growing businesses go further online",
-    "lead": "Unlimora is a digital studio building websites, online stores and apps for small and medium businesses across the Gulf and MENA.",
+    "title": "We help small and medium businesses go further with technology",
+    "lead": "Unlimora builds technology solutions for small and medium businesses across the Middle East.",
     "storyTitle": "Our story",
     "story": [
       "Too many great local businesses are held back online by websites that are slow, outdated or only in one language. Agency quotes are out of reach, and freelancers disappear after launch.",
@@ -188,7 +186,7 @@
     "factsTitle": "At a glance",
     "facts": [
       { "label": "Team based in", "value": "Amman, Jordan" },
-      { "label": "Serving", "value": "Clients across MENA" },
+      { "label": "Serving", "value": "Clients across the Middle East" },
       { "label": "Working in", "value": "Arabic & English" }
     ],
     "valuesTitle": "What we believe in",
@@ -236,10 +234,10 @@
     "emailText": "For detailed briefs and documents.",
     "followTitle": "Follow us",
     "locationTitle": "Where we are",
-    "locationText": "Team in Amman, Jordan. Working with clients across the Gulf and MENA."
+    "locationText": "Team in Amman, Jordan. Working with clients across the Middle East."
   },
   "footer": {
-    "tagline": "Custom websites, online stores and apps for small and medium businesses.",
+    "tagline": "Technology solutions for small and medium businesses in the Middle East.",
     "company": "Company",
     "servicesTitle": "Services",
     "contactTitle": "Get in touch",

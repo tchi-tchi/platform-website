@@ -5,15 +5,20 @@ import Footer from '../components/Footer.astro';
 import WhatsAppFab from '../components/WhatsAppFab.astro';
 import { t, dir, localize, stripLang, type Lang } from '../i18n';
 import { site } from '../config/site';
+import { pageGraph, type PageType } from '../lib/seo';
 
 interface Props {
   lang: Lang;
   title: string;
   description: string;
   noindex?: boolean;
+  /** schema.org page type for structured data */
+  pageType?: PageType;
+  /** Page shows the FAQ section: describe it as an FAQPage too */
+  faq?: boolean;
 }
 
-const { lang, title, description, noindex = false } = Astro.props;
+const { lang, title, description, noindex = false, pageType = 'WebPage', faq = false } = Astro.props;
 const d = t(lang);
 
 // Same page in both languages, for hreflang + canonical
@@ -24,23 +29,7 @@ const enUrl = new URL(localize(basePath, 'en'), origin).href;
 const arUrl = new URL(localize(basePath, 'ar'), origin).href;
 const ogImage = new URL(lang === 'ar' ? '/og/og-ar.png' : '/og/og-en.png', origin).href;
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: 'Unlimora',
-  url: origin,
-  logo: new URL('/brand/unlimora-app-icon.png', origin).href,
-  image: ogImage,
-  slogan: d.meta.slogan,
-  description: d.meta.description,
-  email: site.email,
-  telephone: `+${site.whatsapp}`,
-  address: { '@type': 'PostalAddress', addressLocality: 'Amman', addressCountry: 'JO' },
-  areaServed: ['AE', 'SA', 'QA', 'KW', 'BH', 'OM', 'JO'],
-  knowsLanguage: ['en', 'ar'],
-  sameAs: [site.social.linkedin, site.social.instagram],
-  priceRange: '$$',
-};
+const jsonLd = pageGraph({ lang, url: canonical, title, description, type: pageType, faq });
 ---
 
 <!doctype html>
@@ -57,8 +46,10 @@ const jsonLd = {
     <link rel="alternate" hreflang="x-default" href={enUrl} />
 
     <meta name="theme-color" content="#12142B" />
+    <!-- Google shows a square icon whose size is a multiple of 48px (here 48 in the .ico and 192) -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
