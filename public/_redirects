@@ -1,0 +1,10 @@
+# Pages that were removed: send visitors, search engines and AI agents to the closest page
+# (Read by Cloudflare Workers static assets: https://developers.cloudflare.com/workers/static-assets/redirects/)
+/work/          /                301
+/work           /                301
+/ar/work/       /ar/             301
+/ar/work        /ar/             301
+/pricing/       /services/       301
+/pricing        /services/       301
+/ar/pricing/    /ar/services/    301
+/ar/pricing     /ar/services/    301
