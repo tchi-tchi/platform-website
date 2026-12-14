@@ -78,6 +78,7 @@ ${faq('en')}
 
 - [Home](${url(routes.home, 'en')}): ${en.home.metaDescription}
 - [Services](${url(routes.services, 'en')}): ${en.services.metaDescription}
+- [Free business scan](${url(routes.scanner, 'en')}): ${en.scanner.metaDescription}
 - [About](${url(routes.about, 'en')}): ${en.about.metaDescription}
 - [Contact](${url(routes.contact, 'en')}): ${en.contact.metaDescription}
 
@@ -87,6 +88,7 @@ ${faq('en')}
 
 - [الرئيسية](${url(routes.home, 'ar')}): ${ar.home.metaDescription}
 - [خدماتنا](${url(routes.services, 'ar')}): ${ar.services.metaDescription}
+- [فحص مجاني لأعمالك](${url(routes.scanner, 'ar')}): ${ar.scanner.metaDescription}
 - [من نحن](${url(routes.about, 'ar')}): ${ar.about.metaDescription}
 - [تواصل معنا](${url(routes.contact, 'ar')}): ${ar.contact.metaDescription}
 

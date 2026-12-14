@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Scanner from '../../components/scanner/Scanner.astro';
+import { t, langFromParam, langPaths } from '../../i18n';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const lang = langFromParam(Astro.params.lang);
+const s = t(lang).scanner;
+---
+
+<BaseLayout lang={lang} title={s.metaTitle} description={s.metaDescription}>
+  <PageHeader eyebrow={s.eyebrow} title={s.title} lead={s.lead} />
+  <section class="section bg-mist" aria-label={s.eyebrow}>
+    <div class="container-x">
+      <Scanner lang={lang} />
+    </div>
+  </section>
+</BaseLayout>

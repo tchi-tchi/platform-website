@@ -32,6 +32,7 @@ export function langPaths() {
 export const routes = {
   home: '/',
   services: '/services/',
+  scanner: '/scanner/',
   about: '/about/',
   contact: '/contact/',
 } as const;
