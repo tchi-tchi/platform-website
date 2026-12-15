@@ -204,7 +204,7 @@
     "eyebrow": "Free business scanner",
     "title": "See where technology can grow your business",
     "lead": "A 3-minute check of your website, including how visible you are on Google and in AI assistants, and of how you run the business day to day. You get a score, a clear matrix and the first steps to take.",
-    "privacy": "Your answers stay in your browser until you choose to send them to us. For the website check, we only read your site's public pages.",
+    "privacy": "Your answers stay in your browser until you choose to send them to us. If you accept analytics, we count anonymous totals (such as business type and score) to improve the scanner. For the website check, we only read your site's public pages.",
     "steps": [
       "Your business",
       "Website scan",
@@ -542,6 +542,14 @@
     "followTitle": "Follow us",
     "locationTitle": "Where we are",
     "locationText": "Team in Amman, Jordan. Working with clients across the Middle East."
+  },
+  "consent": {
+    "label": "Cookie consent",
+    "title": "Help us improve this site",
+    "text": "With your OK, we use Google Analytics and Microsoft Clarity to understand how visitors use the site: pages viewed, clicks, time spent and general location. We never record your name, email, phone number or messages.",
+    "accept": "Accept",
+    "decline": "No thanks",
+    "settings": "Cookie settings"
   },
   "footer": {
     "tagline": "Technology solutions for small and medium businesses in the Middle East.",

@@ -1,7 +1,8 @@
 /**
  * Business Scanner (/scanner/): website check + business questions -> score, matrix and next steps.
  * The website check calls /api/scan (worker/index.js). Answers never leave the browser unless
- * the visitor sends them on WhatsApp.
+ * the visitor sends them on WhatsApp. If the visitor accepted analytics, anonymous step events
+ * (business type, team size, scores, never the website address) go to Analytics.astro.
  */
 
 // [id, group, weight]. Weight: 3 = critical, 2 = important, 1 = nice to have
@@ -43,6 +44,12 @@ if (root && dataEl) {
   const okIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const noIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
   const scanned = () => S.scan && S.scan.status === 'done';
+
+  /* ---------- analytics (see src/components/Analytics.astro) ---------- */
+  const SIZE_NAMES = { s1: '1-5', s2: '6-20', s3: '21-50', s4: '50+' };
+  const LEVEL_NAMES = ['starting_out', 'developing', 'advanced', 'digitally_ready'];
+  const track = (name, params = {}) => window.dispatchEvent(new CustomEvent('unl:track', { detail: { name, params } }));
+  const profile = () => ({ business_type: S.type, team_size: SIZE_NAMES[S.size], has_website: !S.noSite });
 
   /* ---------- scoring ---------- */
   function scores() {
@@ -106,7 +113,7 @@ if (root && dataEl) {
     <div class="q"><span class="qh" id="scn-tq">${esc(r.typeQ)}</span><div class="chips" role="group" aria-labelledby="scn-tq">${chips(TYPES, 'type', r.types)}</div></div>
     <div class="q"><span class="qh" id="scn-sq">${esc(r.sizeQ)}</span><div class="chips" role="group" aria-labelledby="scn-sq">${chips(SIZES, 'size', r.sizes)}</div></div>
     <div class="q"><label class="qh" for="scn-url">${esc(r.urlQ)}</label>
-      <input type="text" id="scn-url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="www.yourbusiness.com" value="${esc(S.url)}" ${S.noSite ? 'disabled' : ''}>
+      <input type="text" id="scn-url" data-clarity-mask="true" inputmode="url" autocomplete="url" spellcheck="false" placeholder="www.yourbusiness.com" value="${esc(S.url)}" ${S.noSite ? 'disabled' : ''}>
       <label class="tick"><input type="checkbox" id="scn-nosite" ${S.noSite ? 'checked' : ''}> ${esc(r.noSite)}</label>
       <p class="err" id="scn-err" hidden></p></div>
     <div class="nav"><span></span><button type="button" class="btn btn-primary" data-act="go1">${esc(S.noSite ? r.next : r.scan)}</button></div>`;
@@ -274,12 +281,14 @@ if (root && dataEl) {
     if (!data || !data.ok || !data.checks) {
       scan.status = 'error';
       scan.error = data && data.error === 'invalid' ? 'invalid' : 'unreachable';
+      track('scanner_scan', { ...profile(), result: scan.error });
       clearInterval(timer);
       if (S.step === 1) render();
       return;
     }
     scan.res = data.checks;
     scan.status = 'done';
+    track('scanner_scan', { ...profile(), result: 'ok', online_score: scores().vis });
     scan.shown = reduced ? N : 0;
     if (S.step !== 1) return;
     render();
@@ -297,6 +306,7 @@ if (root && dataEl) {
       const show = (msg) => { err.textContent = msg; err.hidden = false; };
       if (!S.type || !S.size) return show(r.chooseErr);
       if (!S.noSite && !hostOf(S.url).includes('.')) { show(r.urlErr); document.getElementById('scn-url')?.focus(); return; }
+      track('scanner_start', profile());
       if (S.noSite) { S.step = 1; render(true); } else runScan();
       return;
     }
@@ -309,15 +319,26 @@ if (root && dataEl) {
       if (S.q < r.qs.length) setTimeout(() => { if (S.step === 2 && S.ans[S.q] != null) { S.q++; render(true); } }, 260);
       return;
     }
-    if (act === 'qnext') { if (S.q < r.qs.length) S.q++; else S.step = 3; render(true); return; }
+    if (act === 'qnext') {
+      if (S.q < r.qs.length) S.q++;
+      else {
+        S.step = 3;
+        const sc = scores();
+        const quadrant = sc.run >= 50 ? (sc.vis >= 50 ? 'digitally_ready' : 'efficient_hard_to_find') : sc.vis >= 50 ? 'visible_but_manual' : 'hidden_and_manual';
+        track('scanner_complete', { ...profile(), score: sc.all, scanner_level: LEVEL_NAMES[levelOf(sc.all)], quadrant, challenge: CHALLENGES[S.ans[6]], online_score: sc.vis, operations_score: sc.run });
+      }
+      render(true);
+      return;
+    }
     if (act === 'qback') { if (S.q > 0) S.q--; else S.step = 1; render(true); return; }
     if (act === 'copy') {
+      track('scanner_copy', profile());
       const txt = document.getElementById('scn-sum');
       const fail = () => { document.getElementById('scn-cfail').hidden = false; txt.hidden = false; txt.select(); };
       try { navigator.clipboard.writeText(txt.value).then(() => { b.textContent = r.copied; }, fail); } catch { fail(); }
       return;
     }
-    if (act === 'restart') { clearInterval(timer); S = fresh(); render(true); }
+    if (act === 'restart') { track('scanner_restart', profile()); clearInterval(timer); S = fresh(); render(true); }
   });
 
   root.addEventListener('input', (e) => {
